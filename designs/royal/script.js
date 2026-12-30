@@ -1,10 +1,16 @@
 history.scrollRestoration = 'manual';
+// بيانات العميل: بتيجي من المحرر في المعاينة، أو من window.ZAFFA في الدعوة النهائية
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const zDate = fallback => { const d = Z.d ? new Date(Z.d) : null; return d && !isNaN(d) ? d : new Date(fallback); };
+const zMap = q => /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const zPlan = () => String(Z.p || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+const zNames = (groom, bride) => [Z.g && Z.g.trim() || groom, Z.b && Z.b.trim() || bride];
 // عدّل هنا: الميعاد والمكان (بيانات تجريبية)
-const WEDDING = new Date('2027-02-15T19:00:00');
-const VENUE = 'اسم القاعة، القاهرة';
-const MAP_QUERY = 'Cairo, Egypt';
-const GROOM = 'محمد', BRIDE = 'سلمى';
-const RSVP = '201019564616'; // رقم اللي هيستقبل الردود
+const WEDDING = zDate('2027-02-15T19:00:00');
+const VENUE = Z.v || 'اسم القاعة، القاهرة';
+const MAP_QUERY = Z.v || 'Cairo, Egypt';
+const [GROOM, BRIDE] = zNames('محمد', 'سلمى');
+const RSVP = String(Z.w || '').replace(/\D/g, '') || '201019564616'; // رقم اللي هيستقبل الردود
 
 const $ = id => document.getElementById(id);
 document.title = 'دعوة فرح ' + GROOM + ' و' + BRIDE;
@@ -16,7 +22,9 @@ const ar = n => n.toLocaleString('ar-EG', { useGrouping: false });
 $('date').textContent = WEDDING.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 $('venue').textContent = VENUE;
 $('map').src = 'https://www.google.com/maps?output=embed&hl=ar&q=' + encodeURIComponent(MAP_QUERY);
-$('mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP_QUERY);
+$('mapLink').href = zMap(MAP_QUERY);
+if (zPlan().length) document.querySelector('.zigzag').replaceChildren(...zPlan().map(([t, n]) => { const li = document.createElement('li'), b = document.createElement('b'), ic = document.createElement('span'); b.textContent = t; ic.className = 'ic'; ic.textContent = '✨'; li.append(b, n, ic); return li; }));
+if (Z.dr) document.querySelector('.colors').previousElementSibling.textContent = Z.dr;
 
 $('cover').onclick = () => {
   scrollTo(0, 0);
