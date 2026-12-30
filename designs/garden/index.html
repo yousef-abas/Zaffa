@@ -8,9 +8,13 @@
    صيغة دولية، أرقام فقط (كود الدولة ثم الرقم بدون الصفر الأول)
    لو تُرك فارغًا يختار الضيف المحادثة بنفسه
    ===================================================== */
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const ZHAS = !!(Z.g || Z.b || Z.d || Z.v);
+const ZN = { g: String(Z.g || '').trim() || 'آدم', b: String(Z.b || '').trim() || 'ليلى', v: String(Z.v || '').trim() || 'قاعة الحديقة الملكية' };
+ZN.couple = ZN.b + ' و' + ZN.g;
 const CONFIG = {
-  whatsappNumber: '',
-  start: '2027-04-16T19:00:00+02:00'
+  whatsappNumber: String(Z.w || '').replace(/\D/g, ''),
+  start: (Z.d && !isNaN(new Date(Z.d))) ? new Date(Z.d).toISOString() : '2027-04-16T19:00:00+02:00'
 };
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -328,9 +332,10 @@ $('#openQuiet').onclick = () => openInvite(false);
 
 /* calendar, countdown, ICS */
 const AR = n => n.toLocaleString('ar-EG', {useGrouping:false});
+const WD = new Date(CONFIG.start), WY = WD.getFullYear(), WM = WD.getMonth();
 $('#cal').innerHTML = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(d=>`<b>${d}</b>`).join('')
-  + '<span></span>'.repeat(new Date(2027,3,1).getDay())
-  + Array.from({length:30}, (_,i) => `<span${i===15?' class="day"':''}>${AR(i+1)}</span>`).join('');
+  + '<span></span>'.repeat(new Date(WY,WM,1).getDay())
+  + Array.from({length:new Date(WY,WM+1,0).getDate()}, (_,i) => `<span${i===WD.getDate()-1?' class="day"':''}>${AR(i+1)}</span>`).join('');
 function tick() {
   const s = Math.max(0, Math.floor((new Date(CONFIG.start) - Date.now()) / 1000));
   $('#count').innerHTML = [[Math.floor(s/86400),'يوم'],[Math.floor(s/3600)%24,'ساعة'],[Math.floor(s/60)%60,'دقيقة'],[s%60,'ثانية']]
@@ -338,7 +343,10 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 $('#icsBtn').onclick = () => {
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zaffa//royal-garden//AR','BEGIN:VEVENT','UID:layla-adam-20270416@example.invalid','DTSTAMP:20261230T000000Z','DTSTART:20270416T170000Z','DTEND:20270416T210000Z','SUMMARY:حفل زفاف ليلى وآدم','LOCATION:قاعة الحديقة الملكية (مكان تجريبي)\\, حديقة الأزهر\\, القاهرة','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const icsT = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), icsC = t => String(t).replace(/[\r\n]/g, ' ').replace(/[,;\\]/g, m => '\\' + m);
+  const ics = ZHAS
+    ? ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zaffa//royal-garden//AR','BEGIN:VEVENT','UID:'+Date.now()+'@zaffa','DTSTAMP:'+icsT(new Date()),'DTSTART:'+icsT(WD),'DTEND:'+icsT(new Date(+WD+4*36e5)),'SUMMARY:'+icsC('حفل زفاف '+ZN.couple),'LOCATION:'+icsC(ZN.v),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    : ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//zaffa//royal-garden//AR','BEGIN:VEVENT','UID:layla-adam-20270416@example.invalid','DTSTAMP:20261230T000000Z','DTSTART:20270416T170000Z','DTEND:20270416T210000Z','SUMMARY:حفل زفاف ليلى وآدم','LOCATION:قاعة الحديقة الملكية (مكان تجريبي)\\, حديقة الأزهر\\, القاهرة','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'})); a.download = 'layla-adam-wedding.ics';
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -353,7 +361,7 @@ async function copy(text) {
     t.remove(); return ok;
   }
 }
-$('#copyAddr').onclick = async () => $('#copyStatus').textContent = await copy('قاعة الحديقة الملكية (مكان تجريبي)، حديقة الأزهر، القاهرة') ? 'تم نسخ العنوان.' : 'تعذر النسخ، انسخوا العنوان يدويًا.';
+$('#copyAddr').onclick = async () => $('#copyStatus').textContent = await copy(ZHAS ? ZN.v : 'قاعة الحديقة الملكية (مكان تجريبي)، حديقة الأزهر، القاهرة') ? 'تم نسخ العنوان.' : 'تعذر النسخ، انسخوا العنوان يدويًا.';
 
 /* RSVP: no server. WhatsApp deep link and/or localStorage */
 const KEY = 'royal-garden-rsvp', phone = CONFIG.whatsappNumber.replace(/\D/g,'');
@@ -375,7 +383,7 @@ function read() {
   if (!name) { say('اكتبوا الاسم أولًا.'); $('#name').focus(); return null; }
   return {name, att: att(), guests: att()==='yes' ? guests : 0, msg: $('#msg').value.trim()};
 }
-const text = d => `دعوة زفاف ليلى وآدم (١٦ أبريل ٢٠٢٧)\nالاسم: ${d.name}\n` +
+const text = d => `دعوة زفاف ${ZHAS ? ZN.couple + ' (' + WD.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}) + ')' : 'ليلى وآدم (١٦ أبريل ٢٠٢٧)'}\nالاسم: ${d.name}\n` +
   (d.att==='yes' ? `سنحضر بإذن الله، العدد: ${AR(d.guests)}` : 'نعتذر عن الحضور') + (d.msg ? `\nالتهنئة: ${d.msg}` : '');
 function showSaved() {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch {}
@@ -410,7 +418,7 @@ $('#replay').onclick = () => {
 $('#toTop').onclick = () => scrollTo({top:0, behavior:'smooth'});
 $('#share').onclick = async () => {
   const web = location.protocol.startsWith('http');
-  const data = {title:'دعوة زفاف ليلى وآدم', text:'يسعدنا حضوركم حفل زفاف ليلى وآدم، الجمعة ١٦ أبريل ٢٠٢٧ الساعة ٧ مساءً.', ...(web && {url:location.href})};
+  const data = ZHAS ? {title:'دعوة زفاف '+ZN.couple, text:'يسعدنا حضوركم حفل زفاف '+ZN.couple+'، '+WD.toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'})+'.', ...(web && {url:location.href})} : {title:'دعوة زفاف ليلى وآدم', text:'يسعدنا حضوركم حفل زفاف ليلى وآدم، الجمعة ١٦ أبريل ٢٠٢٧ الساعة ٧ مساءً.', ...(web && {url:location.href})};
   if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; } }
   $('#shareStatus').textContent = await copy(data.text + (web ? '\n' + data.url : '')) ? (web ? 'تم نسخ نص الدعوة ورابطها.' : 'تم نسخ نص الدعوة. لمشاركة الصفحة نفسها أرسلوا الملف.') : 'تعذرت المشاركة من هذا المتصفح.';
 };
@@ -433,6 +441,33 @@ $('#share').onclick = async () => {
   })();
 })();
 window.__music = Music;
+
+/* بيانات العميل من المحرر */
+if (ZHAS) {
+  const set = (sel, t) => { const e = $(sel); if (e) e.textContent = t; };
+  const hide = sel => $$(sel).forEach(e => e.hidden = true);
+  document.title = 'دعوة زفاف ' + ZN.couple + ' · الحديقة الملكية';
+  const gh = $('#gate h1'); if (gh) { gh.replaceChildren(ZN.b + ' ', Object.assign(document.createElement('small'), {textContent:'و'}), ' ' + ZN.g); }
+  $$('#names span').forEach((s, i) => s.textContent = i ? ZN.g : ZN.b);
+  set('#hero .when', WD.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) + ' · ' + WD.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}));
+  set('#date h2 + p', WD.toLocaleDateString('ar-EG',{month:'long',year:'numeric'}));
+  $('#cal').setAttribute('aria-label', 'تقويم ' + WD.toLocaleDateString('ar-EG',{month:'long',year:'numeric'}) + '، اليوم المحدد ' + AR(WD.getDate()));
+  const plan = String(Z.p || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+  if (plan.length) $('.ivory.flat ol').replaceChildren(...plan.map(([t, n]) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = n; b.textContent = t; li.append(a, b); return li; }));
+  set('#venue p.gold', ZN.v);
+  hide('#venue p.gold + p'); hide('#venue p.small:not([role])'); hide('.parents'); hide('.parents + .note');
+  $('#mapBtn').href = /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ZN.v);
+  set('#rsvp h2 + p', 'نرجو الرد قبل ' + new Date(+WD - 14*864e5).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}));
+  set('footer h2 + p', ZN.couple);
+}
+if (Z.song) {
+  const au = new Audio(Z.song); au.loop = true;
+  Object.assign(Music, {
+    async play(v) { au.volume = (v ?? 60) / 100; await au.play(); Music.playing = true; },
+    pause() { au.pause(); Music.playing = false; },
+    volume(v) { au.volume = v / 100; }
+  });
+}
 </script>
 </body>
 </html>
