@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة فرح محمد وسلمى</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<button id="cover" type="button" aria-label="افتح الدعوة">
+  <span class="curtain right"></span><span class="curtain left"></span>
+  <span class="seal">م <i>و</i> س</span>
+  <span class="hint">اضغط على الختم</span>
+</button>
+
+<main>
+  <section class="hero">
+    <div class="frame">
+      <p>بكل الحب بندعوكم لفرح</p>
+      <h1>محمد</h1><span class="and">و</span><h1>سلمى</h1>
+      <p class="date" id="date"></p>
+    </div>
+  </section>
+
+  <section class="wine reveal">
+    <h2>فاضل على الفرح</h2>
+    <div class="count">
+      <div><b id="d"></b>يوم</div><div><b id="h"></b>ساعة</div><div><b id="m"></b>دقيقة</div><div><b id="s"></b>ثانية</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>المكان</h2>
+    <p class="big" id="venue"></p>
+    <iframe id="map" title="خريطة المكان" loading="lazy"></iframe>
+    <a class="btn" id="mapLink" target="_blank" rel="noopener">افتح الخريطة</a>
+  </section>
+
+  <section class="wine reveal">
+    <h2>برنامج الليلة</h2>
+    <ol class="zigzag">
+      <li><b>٧:٠٠</b>استقبال الضيوف</li>
+      <li><b>٨:٠٠</b>كتب الكتاب</li>
+      <li><b>٩:٠٠</b>الزفة</li>
+      <li><b>١٠:٠٠</b>العشا</li>
+      <li><b>١١:٠٠</b>التورتة والسهرة</li>
+    </ol>
+  </section>
+
+  <section class="reveal">
+    <h2>الزي المقترح</h2>
+    <p>شياكة على ذوقكم، ويا ريت من ألوان الليلة</p>
+    <div class="colors"><i style="background:#5c1a2b"></i><i style="background:#a4566a"></i><i style="background:#e8cfc4"></i><i style="background:#c2a26a"></i></div>
+  </section>
+
+  <section class="wine reveal">
+    <h2>هتشرفونا؟</h2>
+    <form id="form">
+      <input id="guest" placeholder="الاسم" aria-label="الاسم" required>
+      <select id="attend" aria-label="الحضور"><option value="yes">أكيد جاي</option><option value="no">للأسف مش هقدر</option></select>
+      <input type="number" min="1" max="10" value="1" aria-label="عدد الحضور">
+      <textarea rows="3" placeholder="رسالة للعروسين" aria-label="رسالة للعروسين"></textarea>
+      <button class="btn">ابعت الرد</button>
+    </form>
+    <p id="thanks" role="status"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
