@@ -302,15 +302,55 @@ div.wax{inset:4%;width:92%;height:92%;border-radius:47% 53% 49% 51%/52% 48% 52% 
 <script>
 "use strict";
 /* إعدادات أصحاب الدعوة / Host settings: WhatsApp number in international format, digits only (e.g. 2010XXXXXXXX). Leave empty to let the guest choose. */
-const CONFIG = { whatsappNumber: "" };
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const ZHAS = !!(Z.g || Z.b || Z.d || Z.v);
+const ZN = { g: String(Z.g || '').trim() || 'آدم', b: String(Z.b || '').trim() || 'ليلى', v: String(Z.v || '').trim() || 'قاعة الفاوانيا، القاهرة' };
+const WD = (Z.d && !isNaN(new Date(Z.d))) ? new Date(Z.d) : null;
+const ZA = Z.song ? Object.assign(new Audio(Z.song), { loop: true }) : null;
+const CONFIG = { whatsappNumber: String(Z.w || '').replace(/\D/g, '') };
 const T = {"docTitle": ["دعوة زفاف ليلى وآدم", "Laila & Adam Wedding Invitation"], "langLabel": ["لغة الدعوة", "Invitation language"], "langBoth": ["عربي + English", "Arabic + English"], "langEn": ["English فقط", "English only"], "skipLink": ["انتقل إلى الدعوة", "Skip to invitation"], "demo": ["دعوة تجريبية: الأسماء والتاريخ والمكان والصور للعرض فقط", "Sample invitation: names, date, venue and photos are for demonstration only"], "coverKicker": ["دعوة زفاف", "A wedding invitation"], "openSeal": ["افتح الدعوة", "Open the invitation"], "tapSeal": ["اضغط على الختم", "Tap the wax seal"], "skip": ["تخطَّ الافتتاحية", "Skip the opening"], "replay": ["أعد مشهد الافتتاح", "Replay the opening"], "cardInvite": ["ندعوكم لمشاركتنا فرحتنا", "Join us in our joy"], "bride": ["ليلى", "Laila"], "groom": ["آدم", "Adam"], "and": ["و", "&"], "musicPlay": ["تشغيل الموسيقى", "Play music"], "musicPause": ["إيقاف الموسيقى", "Pause music"], "musicOn": ["الموسيقى تعمل", "Music is playing"], "musicOff": ["الموسيقى متوقفة", "Music paused"], "musicFail": ["تعذّر تشغيل الموسيقى. اضغط للمحاولة مرة أخرى، أو تابع بدونها.", "Music could not play. Press to try again, or carry on without it."], "basmala": ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "In the name of God, the Most Gracious, the Most Merciful"], "verse": ["﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾", "And of His signs is this: He created for you helpmeets from yourselves that ye might find rest in them, and He ordained between you love and mercy."], "verseRef": ["سورة الروم، الآية ٢١", "Ar-Rum 30:21 (tr. M. Pickthall)"], "invite": ["بكل الحب نتشرّف بدعوتكم لحضور حفل زفافنا", "With all our love, we invite you to celebrate our wedding"], "dateLong": ["الجمعة ٢٣ أبريل ٢٠٢٧", "Friday, 23 April 2027"], "timeLong": ["الساعة ٧:٠٠ مساءً بتوقيت القاهرة", "7:00 PM, Cairo time"], "countTitle": ["باقي على فرحتنا", "Counting down to our day"], "days": ["يوم", "Days"], "hours": ["ساعة", "Hours"], "mins": ["دقيقة", "Minutes"], "secs": ["ثانية", "Seconds"], "countDone": ["جاء يوم الفرح", "The celebration day has arrived"], "momentsTitle": ["لحظاتنا", "Our Moments"], "momentsNote": ["صور رمزية مؤقتة، وليست صور العروسين", "Placeholder photographs, not pictures of the couple"], "cap1": ["أول وعد", "The first promise"], "cap2": ["ورد على الطريق", "Flowers along the way"], "cap3": ["يوم قلنا نعم", "The day we said yes"], "cap4": ["ليلة من نور", "An evening of light"], "alt1": ["خاتما خطوبة على سطح خشبي", "Two rings resting on weathered wood"], "alt2": ["ورود وردية على خشب أبيض", "Pink roses on white wood"], "alt3": ["باقة فاوانيا على خلفية داكنة", "A tied bouquet of peonies on a dark background"], "alt4": ["طاولة مزينة بالورد تحت أضواء دافئة", "A flower-decked table under warm lights"], "enlarge": ["تكبير الصورة", "Enlarge photo"], "close": ["إغلاق", "Close"], "detailsTitle": ["تفاصيل اليوم", "The Day"], "dateLabel": ["التاريخ", "Date"], "timeLabel": ["الوقت", "Time"], "placeLabel": ["المكان", "Venue"], "place": ["قاعة الفاوانيا، القاهرة (مكان تجريبي)", "Peony Hall, Cairo (sample venue)"], "dressLabel": ["الزي", "Dress code"], "dress": ["أنيق، بدرجات الوردي والعنابي إن أحببتم", "Formal; blush and burgundy welcome"], "mapAlt": ["رسم توضيحي للموقع، ليس خريطة دقيقة", "Illustrated location sketch, not an accurate map"], "mapNote": ["رسم توضيحي. الزر يفتح القاهرة على خرائط جوجل لأن المكان تجريبي.", "Illustration only. The button opens Cairo in Google Maps because the venue is a sample."], "maps": ["افتح خرائط جوجل", "Open Google Maps"], "calendar": ["أضف إلى التقويم", "Add to calendar"], "calDone": ["تم تجهيز ملف التقويم للتنزيل", "Calendar file prepared for download"], "programTitle": ["برنامج اليوم", "Programme"], "p1": ["استقبال الضيوف", "Guests arrive"], "p2": ["عقد القران", "Marriage contract"], "p3": ["الصور التذكارية", "Photographs"], "p4": ["العشاء", "Dinner"], "p5": ["الاحتفال", "Celebration"], "t1": ["٧:٠٠ م", "7:00 PM"], "t2": ["٧:٣٠ م", "7:30 PM"], "t3": ["٨:١٥ م", "8:15 PM"], "t4": ["٩:٠٠ م", "9:00 PM"], "t5": ["١٠:٠٠ م", "10:00 PM"], "rsvpTitle": ["تأكيد الحضور", "RSVP"], "rsvpIntro": ["يُرسَل ردّكم عبر واتساب. لا يُحفظ شيء في هذه الصفحة.", "Your reply goes through WhatsApp. This page stores nothing."], "rsvpNoNumber": ["لم يُضبط رقم أصحاب الدعوة بعد (نسخة تجريبية): سيطلب واتساب اختيار المستلم.", "No host number is configured yet (sample): WhatsApp will ask you to choose the recipient."], "name": ["الاسم", "Your name"], "namePh": ["اكتب اسمك", "Type your name"], "attend": ["هل ستحضرون؟", "Will you attend?"], "yes": ["بكل سرور، سأحضر", "Joyfully accept"], "no": ["أعتذر عن الحضور", "Regretfully decline"], "guests": ["عدد الحضور (من ١ إلى ١٠)", "Number attending (1 to 10)"], "wish": ["دعاؤكم أو تهنئتكم (اختياري)", "Your prayer or message (optional)"], "wishPh": ["بارك الله لكما...", "May God bless you both..."], "send": ["جهّز الرد في واتساب", "Prepare reply in WhatsApp"], "copy": ["انسخ نص الرد", "Copy reply text"], "openWa": ["افتح واتساب", "Open WhatsApp"], "errName": ["من فضلك اكتب اسمك", "Please type your name"], "errAttend": ["من فضلك اختر الحضور أو الاعتذار", "Please choose accept or decline"], "stOpened": ["حاولنا فتح واتساب ولم يُرسَل الرد بعد: اضغط «إرسال» هناك. إن لم يُفتح، استخدم زر «افتح واتساب».", "We tried to open WhatsApp. Your reply is not sent yet: press Send there. If it did not open, use the Open WhatsApp button."], "stCopied": ["تم نسخ النص. لم يُرسَل بعد.", "Text copied. It has not been sent."], "stCopyFail": ["تعذّر النسخ التلقائي. حدّد النص وانسخه يدويًا.", "Automatic copy failed. Select the text and copy it manually."], "preview": ["نص الرد", "Reply text"], "msgHead": ["رد على دعوة زفاف ليلى وآدم", "RSVP for Laila & Adam's wedding"], "noscript": ["تأكيد الحضور والعدّاد يحتاجان إلى تفعيل JavaScript.", "RSVP and the countdown need JavaScript."], "duaTitle": ["دعاء", "A Prayer"], "dua": ["بَارَكَ اللَّهُ لَهُمَا، وَبَارَكَ عَلَيْهِمَا، وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ", "May God bless them, shower His blessings upon them, and unite them in goodness."], "thanks": ["حضوركم يُتمّ فرحتنا", "Your presence completes our joy"], "credits": ["حقوق الصور والخطوط", "Photo and font credits"], "notVideo": ["الافتتاحية رسوم متحركة داخل الصفحة وليست فيديو.", "The opening is an in-page animation, not a video."], "docNames": ["ليلى <i>و</i> آدم", "Laila <i>&</i> Adam"]};
+/* بيانات العميل من المحرر: الدعوة بتتعرض بالعربي بس */
+if (ZHAS) {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const set = (k, v) => { T[k] = [v, v]; };
+  const couple = ZN.b + ' و' + ZN.g;
+  set('docTitle', esc('دعوة زفاف ' + couple));
+  set('bride', esc(ZN.b)); set('groom', esc(ZN.g));
+  set('docNames', esc(ZN.b) + ' <i>و</i> ' + esc(ZN.g));
+  set('msgHead', esc('رد على دعوة زفاف ' + couple));
+  if (WD) {
+    set('dateLong', WD.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+    set('timeLong', 'الساعة ' + WD.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }));
+  }
+  set('place', esc(ZN.v));
+  if (Z.dr) set('dress', esc(Z.dr));
+  document.querySelectorAll('[data-t="demo"],[data-t="mapNote"]').forEach(e => e.hidden = true);
+  const lang = document.querySelector('.topbar .lang'); if (lang) lang.hidden = true;
+  const maps = document.getElementById('maps');
+  if (maps) maps.href = /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ZN.v);
+  const plan = String(Z.p || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+  const ol = document.querySelector('.timeline'), tpl = ol && ol.querySelector('li');
+  if (plan.length && tpl) ol.replaceChildren(...plan.map(([t, n], i) => {
+    set('zt' + i, esc(t)); set('zp' + i, esc(n));
+    const li = tpl.cloneNode(true); li.querySelector('.time').dataset.t = 'zt' + i; li.querySelector('.time + div').dataset.t = 'zp' + i; return li;
+  }));
+  const photos = (Array.isArray(Z.photos) ? Z.photos : []).slice(0, 4);
+  if (photos.length) {
+    document.querySelectorAll('.shot img').forEach((img, i) => {
+      if (photos[i]) { img.src = photos[i]; set('alt' + (i + 1), 'صورة العروسين'); }
+      else img.closest('figure').hidden = true;
+    });
+    document.querySelectorAll('[data-t="momentsNote"]').forEach(e => e.hidden = true);
+  }
+}
+
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 let mode="both", statusKey="", calKey="", errors={}, zoomIndex=-1;
-const tx=k=>mode==="en"?T[k][1]:T[k][0]+" / "+T[k][1];
+const tx=k=>mode==="en"?T[k][1]:ZHAS?T[k][0]:T[k][0]+" / "+T[k][1];
 const span=(lang,s)=>'<span class="l" lang="'+lang+'" dir="'+(lang==="ar"?"rtl":"ltr")+'">'+s+'</span>';
-const html=k=>(mode==="en"?"":span("ar",T[k][0]))+span("en",T[k][1]);
+const html=k=>(mode==="en"?"":span("ar",T[k][0]))+(ZHAS&&mode!=="en"?"":span("en",T[k][1]));
 const number=String(CONFIG.whatsappNumber||"").replace(/\D/g,"");
 
 function setMode(m){
@@ -334,7 +374,7 @@ function renderStatus(){
   $("#f-name").setAttribute("aria-invalid",String(!!errors.name));
 }
 
-const target=Date.parse("2027-04-23T19:00:00+02:00");
+const target=WD?+WD:Date.parse("2027-04-23T19:00:00+02:00");
 function tick(){
   let s=Math.max(0,Math.floor((target-Date.now())/1000));
   $("#clock").hidden=!s; $("#countDone").hidden=!!s;
@@ -389,6 +429,7 @@ function halt(){
   clearInterval(pump); pump=0; playing=false;
 }
 function pauseMusic(){
+  if(ZA){if(playing){ZA.pause();playing=false;say("musicOff");}return;}
   request++; starting=false;
   if(!playing){if(audio)audio.suspend().catch(()=>{});return;}
   halt(); say("musicOff");
@@ -402,6 +443,7 @@ function dropAudio(){
   audio=null; master=null;
 }
 async function playMusic(){
+  if(ZA){starting=true;try{await ZA.play();playing=true;say("musicOn");}catch(e){say("musicFail");}starting=false;return;}
   const mine=++request; clearTimeout(sleeper); starting=true;
   try{
     if(!audio){
@@ -477,7 +519,7 @@ zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close();});
 /* calendar */
 $("#ics").addEventListener("click",()=>{
   const esc=s=>s.replace(/([\\;,])/g,"\\$1");
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//sample//wedding//EN","BEGIN:VEVENT","UID:sample-laila-adam-20270423@invitation.local","DTSTAMP:20261230T000000Z","DTSTART:20270423T170000Z","DTEND:20270423T210000Z","SUMMARY:"+esc(tx("docTitle")),"LOCATION:"+esc(tx("place")),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//sample//wedding//EN","BEGIN:VEVENT","UID:sample-laila-adam-20270423@invitation.local","DTSTAMP:20261230T000000Z","DTSTART:"+new Date(target).toISOString().replace(/[-:]|\.\d+/g,""),"DTEND:"+new Date(target+4*36e5).toISOString().replace(/[-:]|\.\d+/g,""),"SUMMARY:"+esc(tx("docTitle")),"LOCATION:"+esc(tx("place")),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"})); a.download="laila-adam-wedding.ics";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -498,7 +540,7 @@ function guests(){const n=Math.min(10,Math.max(1,Math.round(+$("#f-guests").valu
 function message(){
   const yes=attend()==="yes", wish=$("#f-wish").value.trim(), name=$("#f-name").value.trim();
   const block=i=>[T.msgHead[i],T.name[i]+": "+name,T[yes?"yes":"no"][i]].concat(yes?[T.guests[i]+": "+guests()]:[]).join("\n");
-  return (mode==="en"?block(1):block(0)+"\n\n"+block(1))+(wish?"\n\n"+wish:"");
+  return (mode==="en"?block(1):ZHAS?block(0):block(0)+"\n\n"+block(1))+(wish?"\n\n"+wish:"");
 }
 const waUrl=m=>"https://wa.me/"+number+"?text="+encodeURIComponent(m);
 function fillResult(){
@@ -544,7 +586,7 @@ $("#noNumber").hidden=!!number;
 $("#send").disabled=$("#copy").disabled=false;
 let saved="both";
 try{saved=new URLSearchParams(location.search).get("lang")||localStorage.getItem("pp-lang")||"both";}catch(e){}
-setMode(saved==="en"?"en":"both");
+setMode(saved==="en"&&!ZHAS?"en":"both");
 setInterval(tick,1000);
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   for(let i=0;i<12;i++){const p=document.createElement("i");p.className="petal";p.setAttribute("aria-hidden","true");const u="data:image/webp;base64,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";if(u.startsWith("data:"))p.style.background="url("+u+") center/contain no-repeat";p.style.cssText="left:"+(i*8.3+2)+"%;animation-duration:"+(8+i%5*2)+"s;animation-delay:-"+(i*1.7%9)+"s;scale:"+(.6+i%4*.18);cover.appendChild(p);}
