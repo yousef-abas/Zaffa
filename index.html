@@ -104,6 +104,12 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 .design-empty .coming-mark{font:2rem 'Aref Ruqaa',serif;color:#a68b56}.design-empty h3{font-size:1.3rem}
 .design-card a:focus-visible,.design-card button:focus-visible{outline:3px solid #b47928;outline-offset:3px}
 @media(max-width:575px){.design-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.design-card{padding:18px 10px;gap:10px}.design-card h3{font-size:1.25rem}.design-card .design-description{min-height:6.5em;font-size:.85rem}.design-phone{width:min(126px,85%)}.design-empty{min-height:150px}.design-badge{top:10px;right:10px;font-size:.7rem;padding:3px 9px}}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding-top:14px}
+.pack{position:relative;display:flex;flex-direction:column;gap:14px;padding:44px 18px 22px;background:#faf7ee;color:#1d352d;border:1px solid #c9a35a;border-radius:110px 110px 20px 20px;box-shadow:inset 0 0 0 5px #faf7ee,inset 0 0 0 6px #c9a35a66,0 14px 30px #0005}
+.pack h3{font-size:1.6rem}.pack .price{font-weight:700;color:#8a6424}.pack .price b{font-size:2.4rem}
+.pack ul{list-style:none;flex:1;text-align:right}.pack li{padding:7px 0;border-bottom:1px solid #e5d9bd}.pack li:before{content:'✦';color:#b08d4a;margin-left:8px}
+.pack.top{background:#17352a;color:#f6ecd2;box-shadow:0 0 0 3px #e7cc86,0 18px 36px #0007}.pack.top .price{color:#e7cc86}.pack.top li{border-color:#ffffff22}
+.ribbon{position:absolute;top:-13px;left:50%;translate:-50% 0;white-space:nowrap;background:#8d2942;color:#fff;border-radius:30px;padding:3px 16px;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -138,7 +144,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <label>الأغنية (ملف MP3)<input id="au" type="file" accept="audio/*"></label>
 <button onclick="preview()">شوف الدعوة</button><button onclick="save()">حمّل ملف الدعوة</button>
 </section>
-<section id="plans"><h2>الباقات</h2><div class="plans" id="pl"></div></section>
+<section id="plans"><h2>الباقات</h2><div class="packs" id="pl"></div></section>
 <section><h2>أسئلة بتتسأل</h2><details><summary>المعازيم محتاجين ينزلوا تطبيق؟</summary>لا، اللينك بيفتح في المتصفح.</details><details><summary>أقدر أشوف الدعوة قبل ما تتبعت؟</summary>أيوه، دوس "شوف الدعوة".</details></section>
 <footer>زفّة لينك<br>للطلب والاستفسار على واتساب: <a style="color:#e7cc86" href="https://wa.me/201019564616" dir="ltr">01019564616</a></footer>
 <nav><a href="#site">الرئيسية</a><a href="#gallery">التصاميم</a><a href="#make">المحرر</a><a href="#" onclick="order();return false">واتساب</a></nav>
@@ -218,9 +224,16 @@ show=(o,guest)=>{
 };
 
 
-// اكتب أسعار ميثاق الحالية هنا بالترتيب، وسعرك هيتحسب أقل منها بـ20 جنيه
-const MARKET=[0,0,0,0];
-$('pl').innerHTML=[['الدعوة الواحدة',30],['الأساسية',60],['المتقدمة',90],['الاحترافية',0]].map(([n,d],i)=>`<div><h3>${n}</h3><p><b>${MARKET[i]?(MARKET[i]-20)+' جنيه':'السعر على الواتساب'}</b><br>${d?'تعديل لمدة '+d+' يوم':'تعديل مدى الحياة'}</p><button onclick="order()">اطلب</button></div>`).join('');
+// حط سعر كل باقة بالجنيه بالترتيب. صفر = "السعر على الواتساب"
+const PRICES=[199,299,399,549];
+const COMMON=['أكتر من 10 خطوط عربي وإنجليزي','تغيير أي صورة في الدعوة','موسيقى من اختيارك','إخفاء أي قسم مش عايزه'];
+const PACKS=[
+ ['الدعوة الواحدة','تعديل لمدة 30 يوم',['دعوة واحدة',...COMMON]],
+ ['الأساسية','تعديل لمدة 60 يوم',['دعوتين مميزتين',...COMMON]],
+ ['المتقدمة','تعديل لمدة 90 يوم',['4 دعوات مميزة',...COMMON],'اختيارنا ليكم'],
+ ['الاحترافية','تعديل مدى الحياة',['5 دعوات مميزة',...COMMON]]];
+$('pl').innerHTML=PACKS.map(([n,edit,list,tag],i)=>`<article class="pack${tag?' top':''}">${tag?`<span class="ribbon">${tag}</span>`:''}<h3>${n}</h3><div class="price">${PRICES[i]?`<b>${PRICES[i]}</b> جنيه`:'السعر على الواتساب'}</div><ul>${list.concat(edit).map(x=>`<li>${x}</li>`).join('')}</ul><button data-n="${n}">اطلب الباقة</button></article>`).join('');
+$('pl').querySelectorAll('button').forEach(x=>x.onclick=()=>open('https://wa.me/'+SHOP+'?text='+encodeURIComponent('عايز أطلب باقة '+x.dataset.n)));
 
 const withExtras=show;
 show=(o,guest)=>{
