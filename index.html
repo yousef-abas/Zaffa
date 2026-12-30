@@ -177,14 +177,42 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 .mk-ph img{display:block}
 #site #make .mk-ph button{position:absolute;top:-6px;left:-6px;margin:0;width:22px;height:22px;padding:0;border-radius:50%;background:#a3263f;color:#fff;font-size:.7rem;line-height:22px;box-shadow:0 2px 6px #0005}
 .mk-phcount{display:block;width:100%;font-weight:400;color:#5d6b63;font-size:.8rem}
+
+/* الجزء العلوي */
+#site header{grid-template-columns:1.05fr 1fr;gap:2vw}
+.hero-stage{position:relative;display:grid;place-items:center;min-height:540px;isolation:isolate}
+.hero-stage:before{content:'';position:absolute;inset:8% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#e7cc8640,#e7cc8614 55%,transparent);filter:blur(6px)}
+.hero-stage:after{content:'';position:absolute;width:min(430px,96%);aspect-ratio:1;z-index:-1;border-radius:50%;border:1px solid #c9a35a40;box-shadow:0 0 0 22px #c9a35a0d,0 0 0 23px #c9a35a26}
+.hero-stage .phone{position:relative;z-index:2}
+.ghost{position:absolute;grid-area:1/1;width:min(235px,74%);aspect-ratio:240/480;border:7px solid #05100c;border-radius:32px;overflow:hidden;box-shadow:0 24px 50px #000b,0 0 0 2px #a9822f88;filter:saturate(.9) brightness(.8)}
+.ghost img{display:block;width:100%;height:100%;object-fit:cover}
+.g1{transform:translateX(-50%) rotate(-10deg)}.g2{transform:translateX(50%) rotate(10deg)}
+.float{position:absolute;z-index:3;white-space:nowrap;padding:9px 16px;border-radius:30px;background:#0b1a14e8;border:1px solid #c9a35a88;color:#f3ead7;font-weight:700;font-size:.88rem;box-shadow:0 10px 26px #0008;backdrop-filter:blur(6px);animation:bob 5s ease-in-out infinite alternate}
+.f1{top:9%;right:-2%}.f2{top:36%;left:-6%;animation-delay:-1.5s}.f3{bottom:24%;right:-6%;animation-delay:-3s}.f4{bottom:7%;left:0;animation-delay:-2s}
+@keyframes bob{to{transform:translateY(-10px)}}
+.hero-perks{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:22px 0 0;padding:0}
+.hero-perks li{flex:1 1 120px;padding:10px 14px;border:1px solid #c9a35a55;border-radius:18px;background:#ffffff0a;color:#d9d0bd;font-size:.88rem;line-height:1.5}
+.hero-perks b{display:block;font:700 1.25rem 'Aref Ruqaa',serif;color:#e7cc86}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+@media(max-width:820px){.float{display:none}.hero-stage{min-height:0;padding:20px 0}.ghost{width:66%}.hero-stage:after{display:none}}
+@media(max-width:560px){#site header{grid-template-columns:1fr}.hero-perks li{flex-basis:90px;font-size:.8rem}}
 </style>
 </head>
 <body>
 <main id="site">
 <header><div class="logo">حكايتنا</div><div class="copy"><p class="tag">استوديو دعوات الأفراح الرقمية</p><h1>فرحكم كله<br>في لينك واحد</h1><p>اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.</p>
 <a class="btn" href="#gallery">اختار تصميمك</a><a class="btn" href="#plans">الباقات والأسعار</a>
+<ul class="hero-perks"><li><b>٦</b>تصاميم فاخرة</li><li><b>لينك واحد</b>لكل المعازيم</li><li><b>من غير تطبيق</b>بتفتح من أي موبايل</li></ul>
 </div>
+<div class="hero-stage">
+<div class="ghost g1" aria-hidden="true"><img src="previews/doors.jpg" alt=""></div>
+<div class="ghost g2" aria-hidden="true"><img src="previews/garden.jpg" alt=""></div>
 <div class="phone"><iframe src="designs/peony/index.html" title="معاينة دعوة البيوني" style="width:100%;height:100%;border:0"></iframe></div>
+<span class="float f1">💌 تأكيد الحضور على الواتساب</span>
+<span class="float f2">⏳ عدّ تنازلي لحد الفرح</span>
+<span class="float f3">🎵 أغنيتكم أول ما الدعوة تتفتح</span>
+<span class="float f4">📍 لوكيشن القاعة بضغطة</span>
+</div>
 </header>
 <section><h2>كل تفصيلة على ذوقكم</h2><div class="chips"><span>الكلام</span><span>الصور</span><span>الموسيقى</span><span>الألوان</span><span>الميعاد</span><span>المكان</span><span>برنامج الفرح</span></div></section>
 <section><h2>دعوتكم في 4 خطوات</h2><ol class="steps"><li><b>اختاروا التصميم</b><p>اتفرجوا وجربوا اللي يعجبكم.</p></li><li><b>ابعتوا بياناتكم</b><p>الأسامي والميعاد والقاعة والصور.</p></li><li><b>راجعوا الدعوة</b><p>ونعدّل أي حاجة قبل التسليم.</p></li><li><b>ابعتوا اللينك</b><p>لكل المعازيم على الواتساب.</p></li></ol></section>
