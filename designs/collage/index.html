@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة زفاف ليلى وآدم</title>
+<meta name="description" content="نموذج دعوة زفاف تفاعلية">
+<meta name="theme-color" content="#dfceb1">
+<link rel="icon" href="assets/seal-heart-gold.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+document.documentElement.classList.add('js', 'closed');
+// If a script fails before the page is ready, show the invitation without the envelope.
+addEventListener('error', event => {
+  if (window.inviteReady || (event.target !== window && event.target.tagName !== 'SCRIPT')) return;
+  document.documentElement.classList.remove('js', 'closed');
+  const content = document.getElementById('content');
+  if (content) content.inert = false;
+}, true);
+</script>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <img class="intro-doily" src="assets/lace-doily.svg" alt="">
+  <div class="intro-flowers a" data-art="bouquetA"></div>
+  <div class="intro-flowers b" data-art="bouquetB"></div>
+  <p class="intro-title"><span>دعوة زفاف</span><strong data-text="couple">ليلى وآدم</strong></p>
+  <div class="env" id="env">
+    <img class="env-back" src="assets/png/envelope-back.png" alt="">
+    <div class="env-card" aria-hidden="true" data-text="couple">ليلى وآدم</div>
+    <img class="env-pocket" src="assets/png/envelope-pocket.png" alt="">
+    <div class="env-flap">
+      <img src="assets/png/envelope-flap.png" alt="">
+      <img class="inside" src="assets/png/envelope-flap-inside.png" alt="">
+    </div>
+    <button class="env-open" id="open" type="button"><img src="assets/seal-heart-gold.svg" alt=""><span>افتح الدعوة</span></button>
+  </div>
+</div>
+
+<main id="content">
+  <section class="hero" aria-labelledby="names">
+    <div class="stage" id="stage">
+      <div class="piece p-lace" data-art="lace"></div>
+      <div class="piece p-lace2" data-art="lace"></div>
+      <div class="piece p-sprig" data-art="sprig"></div>
+      <figure class="piece p-photo1 print"><div class="shot" data-art="couple" data-photo="main" role="img" aria-label="مكان صورة العروسين"></div><figcaption>صورة العروسين</figcaption></figure>
+      <figure class="piece p-photo2 print"><div class="shot" data-art="garden" data-photo="second" role="img" aria-label="مكان صورة ثانية للعروسين"></div><figcaption>من ألبومنا</figcaption></figure>
+      <div class="piece p-bouquetA" data-art="bouquetA"></div>
+      <div class="piece p-mini"><img src="assets/png/envelope-closed.png" alt=""><img class="mini-seal" src="assets/seal-heart-gold.svg" alt=""></div>
+      <div class="piece p-card">
+        <div class="card">
+          <p class="card-lead">بكل الحب<br>ندعوكم إلى زفاف</p>
+          <h1 id="names" tabindex="-1"><span data-text="bride">ليلى</span> <i>و</i><span data-text="groom">آدم</span></h1>
+          <p class="card-date" data-text="date">الجمعة ٢٣ أبريل ٢٠٢٧</p>
+          <p class="card-place"><span data-text="time">٧:٠٠ م</span><br><span data-text="venue">اسم القاعة، القاهرة</span></p>
+        </div>
+      </div>
+      <img class="piece p-doily" src="assets/lace-doily.svg" alt="">
+      <img class="piece p-dish" src="assets/png/ring-dish.png" alt="">
+      <div class="piece p-pearls" data-art="pearls"></div>
+      <div class="piece p-bouquetB" data-art="bouquetB"></div>
+      <img class="piece p-cluster" src="assets/png/flower-cluster.png" alt="">
+    </div>
+    <div class="lace-edge"></div>
+  </section>
+
+  <section class="count" aria-labelledby="count-h">
+    <h2 id="count-h">يجمعنا الفرح بعد</h2>
+    <dl class="clock" id="clock" role="timer">
+      <div><dd data-unit="days">–</dd><dt>يوم</dt></div>
+      <div><dd data-unit="hours">–</dd><dt>ساعة</dt></div>
+      <div><dd data-unit="minutes">–</dd><dt>دقيقة</dt></div>
+      <div><dd data-unit="seconds">–</dd><dt>ثانية</dt></div>
+    </dl>
+    <p class="count-done" id="count-done" hidden>بدأ الاحتفال</p>
+    <p class="count-date"><span data-text="date">الجمعة ٢٣ أبريل ٢٠٢٧</span>، <span data-text="time">٧:٠٠ م</span> بتوقيت القاهرة</p>
+  </section>
+
+  <div class="pair">
+    <section class="plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">برنامج الليلة</h2>
+      <ol>
+        <li><time datetime="19:00">٧:٠٠</time><div><h3>استقبال الضيوف</h3><p>مشروبات وموسيقى هادئة</p></div></li>
+        <li><time datetime="20:00">٨:٠٠</time><div><h3>الزفة</h3><p>دخول العروسين</p></div></li>
+        <li><time datetime="20:30">٨:٣٠</time><div><h3>الرقصة الأولى</h3><p>وبداية الاحتفال</p></div></li>
+        <li><time datetime="21:30">٩:٣٠</time><div><h3>العشاء</h3><p>وتقطيع التورتة</p></div></li>
+      </ol>
+    </section>
+
+    <section class="place" aria-labelledby="place-h">
+      <h2 id="place-h">المكان</h2>
+      <div class="map" data-art="map" role="img" aria-label="رسم توضيحي للموقع، ليس خريطة فعلية"></div>
+      <p class="place-name" data-text="venue">اسم القاعة، القاهرة</p>
+      <p class="note">الرسم توضيحي والعنوان تجريبي</p>
+      <a class="btn" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cairo%2C%20Egypt" target="_blank" rel="noopener noreferrer">افتح خرائط جوجل</a>
+    </section>
+  </div>
+
+  <section class="dress" aria-labelledby="dress-h">
+    <h2 id="dress-h">ألوان الإطلالة</h2>
+    <p>درجات دافئة وهادئة، ونترك الأبيض للعروس</p>
+    <ul>
+      <li><div data-art="swatch" data-color="#d9bd8b"></div>شمباني</li>
+      <li><div data-art="swatch" data-color="#b48a45"></div>ذهبي</li>
+      <li><div data-art="swatch" data-color="#c99f8d"></div>وردي ترابي</li>
+      <li><div data-art="swatch" data-color="#868a63"></div>زيتي</li>
+      <li><div data-art="swatch" data-color="#7a5b43"></div>موكا</li>
+    </ul>
+  </section>
+
+  <section class="rsvp" aria-labelledby="rsvp-h">
+    <img class="rsvp-flowers" src="assets/flower-cluster.svg" alt="">
+    <form id="rsvp" class="reply" novalidate>
+      <h2 id="rsvp-h">تأكيد الحضور</h2>
+      <div class="field">
+        <label for="guest">الاسم</label>
+        <input id="guest" name="guest" type="text" autocomplete="name" maxlength="80" required aria-describedby="guest-error">
+        <p class="error" id="guest-error" hidden>اكتب اسمك</p>
+      </div>
+      <fieldset aria-describedby="attend-error">
+        <legend>هل ستحضر؟</legend>
+        <div class="choices">
+          <label><input type="radio" name="attend" value="yes" required><span>سأحضر</span></label>
+          <label><input type="radio" name="attend" value="no"><span>أعتذر</span></label>
+        </div>
+        <p class="error" id="attend-error" hidden>اختر ردك</p>
+      </fieldset>
+      <div class="field" id="count-field">
+        <label for="count">عدد الحضور</label>
+        <select id="count" name="count"><option value="1">١</option><option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option></select>
+      </div>
+      <button class="btn solid" id="rsvp-save" type="submit" autocomplete="off" disabled>احفظ على هذا الجهاز</button>
+      <button class="link" id="rsvp-clear" type="button" hidden>امسح الرد</button>
+      <p class="status" id="rsvp-status" role="status"></p>
+      <p class="note">نموذج تجريبي: الرد لا يُرسل إلى العروسين</p>
+    </form>
+  </section>
+
+  <div class="pair memories">
+    <section class="voice" aria-labelledby="voice-h">
+      <h2 id="voice-h">تهنئة بصوتك</h2>
+      <p class="timer" id="voice-time" aria-hidden="true">٠:٠٠</p>
+      <button class="btn" id="record" type="button">ابدأ التسجيل</button>
+      <div id="voice-result" hidden>
+        <audio id="voice-audio" controls></audio>
+        <button class="link" id="voice-delete" type="button">احذف التسجيل</button>
+      </div>
+      <div id="voice-fallback" hidden>
+        <label class="btn file">اختر ملفًا صوتيًا<input id="voice-file" type="file" accept="audio/*"></label>
+      </div>
+      <p class="status" id="voice-status" role="status"></p>
+      <p class="note">معاينة مؤقتة: لا تُرسل، وتختفي عند إغلاق الصفحة</p>
+    </section>
+
+    <section class="album" aria-labelledby="album-h">
+      <h2 id="album-h">صور الضيوف</h2>
+      <label class="btn file">اختر صورًا<input id="photos" type="file" accept="image/*" multiple></label>
+      <ul id="gallery"></ul>
+      <p class="status" id="photo-status" role="status"></p>
+      <p class="note">معاينة مؤقتة: لا تُرفع، وتختفي عند إغلاق الصفحة</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="lace-edge"></div>
+    <img src="assets/seal-heart-gold.svg" alt="">
+    <p class="foot-names" data-text="couple">ليلى وآدم</p>
+    <p>نموذج تجريبي. الأسماء والمكان والموعد أمثلة</p>
+  </footer>
+</main>
+
+<script src="art.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
