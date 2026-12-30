@@ -81,12 +81,19 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:#17291fdd;border:1px solid #a9822f66;border-radius:16px;padding:16px}
 .steps li:before{content:counter(s);display:block;font:700 2rem 'Aref Ruqaa';color:#e7cc86}
+
+#site header{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;text-align:right;max-width:1100px;min-height:85vh;padding:24px 4vw}
+#site header>.logo{grid-column:1/-1}.copy h1{font-size:clamp(1.9rem,6vw,4.2rem)!important}.copy p{font-size:clamp(.85rem,2vw,1.15rem)}
+#site header .btn{font-size:clamp(.8rem,2vw,1rem);padding:10px 16px;margin:4px 0 4px 6px}
+#site header .phone{width:min(290px,100%);height:auto;aspect-ratio:240/480;margin:0 auto}
+.phone b{font-size:clamp(1rem,3vw,1.7rem);text-align:center}
 </style>
 </head>
 <body>
 <main id="site">
-<header><div class="logo">زفّة لينك</div><p class="tag">استوديو دعوات الأفراح الرقمية</p><h1>فرحكم كله<br>في لينك واحد</h1><p>اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.</p>
+<header><div class="logo">زفّة لينك</div><div class="copy"><p class="tag">استوديو دعوات الأفراح الرقمية</p><h1>فرحكم كله<br>في لينك واحد</h1><p>اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.</p>
 <a class="btn" href="#gallery">اختار تصميمك</a><a class="btn" href="#plans">الباقات والأسعار</a>
+</div>
 <div class="phone royal"><div class="env"><div class="wax">ز</div><b style="position:relative">أحمد و مريم</b></div></div></header>
 <section><h2>كل تفصيلة على ذوقكم</h2><div class="chips"><span>الكلام</span><span>الصور</span><span>الموسيقى</span><span>الألوان</span><span>الميعاد</span><span>المكان</span><span>برنامج الفرح</span></div></section>
 <section><h2>دعوتكم في 4 خطوات</h2><ol class="steps"><li><b>اختاروا التصميم</b><p>اتفرجوا وجربوا اللي يعجبكم.</p></li><li><b>ابعتوا بياناتكم</b><p>الأسامي والميعاد والقاعة والصور.</p></li><li><b>راجعوا الدعوة</b><p>ونعدّل أي حاجة قبل التسليم.</p></li><li><b>ابعتوا اللينك</b><p>لكل المعازيم على الواتساب.</p></li></ol></section>
@@ -106,10 +113,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <label>الأغنية (ملف MP3)<input id="au" type="file" accept="audio/*"></label>
 <button onclick="preview()">شوف الدعوة</button><button onclick="save()">حمّل ملف الدعوة</button>
 </section>
-<section id="plans"><h2>الباقات</h2><div class="plans">
-<div><h3>الفرحة</h3><p><b>199 جنيه</b><br>تصميم، صور، عداد، لوكيشن</p></div>
-<div><h3>الليلة الكبيرة</h3><p><b>349 جنيه</b><br>كل اللي فات + أغنيتكم وبرنامج الفرح وتأكيد الحضور</p></div></div>
-<button onclick="order()">اطلب على واتساب</button></section>
+<section id="plans"><h2>الباقات</h2><div class="plans" id="pl"></div></section>
 <section><h2>أسئلة بتتسأل</h2><details><summary>المعازيم محتاجين ينزلوا تطبيق؟</summary>لا، اللينك بيفتح في المتصفح.</details><details><summary>أقدر أشوف الدعوة قبل ما تتبعت؟</summary>أيوه، دوس "شوف الدعوة".</details></section>
 <footer>زفّة لينك<br>للطلب والاستفسار على واتساب: <a style="color:#e7cc86" href="https://wa.me/201019564616" dir="ltr">01019564616</a></footer>
 <nav><a href="#site">الرئيسية</a><a href="#gallery">التصاميم</a><a href="#make">المحرر</a><a href="#" onclick="order();return false">واتساب</a></nav>
@@ -191,6 +195,10 @@ show=(o,guest)=>{
 };
 document.querySelectorAll('.card').forEach(c=>{const t=c.classList[1];c.insertAdjacentHTML('afterbegin',orn(t));c.querySelector('.wax').remove()});
 document.querySelector('.phone .env').insertAdjacentHTML('afterbegin',orn('royal'));
+
+// اكتب أسعار ميثاق الحالية هنا بالترتيب، وسعرك هيتحسب أقل منها بـ20 جنيه
+const MARKET=[0,0,0,0];
+$('pl').innerHTML=[['الدعوة الواحدة',30],['الأساسية',60],['المتقدمة',90],['الاحترافية',0]].map(([n,d],i)=>`<div><h3>${n}</h3><p><b>${MARKET[i]?(MARKET[i]-20)+' جنيه':'السعر على الواتساب'}</b><br>${d?'تعديل لمدة '+d+' يوم':'تعديل مدى الحياة'}</p><button onclick="order()">اطلب</button></div>`).join('');
 if($('data').textContent.trim())show(JSON.parse($('data').textContent),true);
 </script>
 </body>
