@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حكايتنا | دعوة فرحك في لينك</title>
+<meta name="description" content="دعوات أفراح رقمية: اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة في لينك واحد.">
+<meta name="theme-color" content="#12343b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="حكايتنا">
+<meta property="og:title" content="حكايتنا | دعوة فرحك في لينك">
+<meta property="og:description" content="اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.">
+<meta property="og:url" content="https://yousef-abas.github.io/Zaffa/">
+<meta property="og:image" content="https://yousef-abas.github.io/Zaffa/previews/peony.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -147,10 +157,14 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 10:00 العشا</textarea></label>
 <label>الزي المقترح<input id="dr" value="ألوان هادية وشيك"></label>
 <label>واتساب تأكيد الحضور (بكود الدولة، مثال 2010…)<input id="w" inputmode="numeric"></label>
-<label>التصميم<select id="th"><option value="royal">فوانيس</option><option value="henna">دانتيل عنابي</option><option value="garden">غصن زيتون</option><option value="blush">بيوني</option><option value="night">تحت النجوم</option><option value="ivory">لولي</option></select></label>
+<label>ستايل المعاينة السريعة<select id="th"><option value="royal">فوانيس ذهبي</option><option value="henna">الدانتيل العنابي</option><option value="garden">غصن زيتون</option><option value="blush">البيوني</option><option value="night">تحت النجوم</option><option value="ivory">لولي عاجي</option></select></label>
+<p class="note" style="font-size:.9rem;color:#50615a;margin-top:6px">ده ستايل سريع علشان تشوفوا بياناتكم. التصاميم الكاملة اللي في المعرض (زي الأبواب الملكية والكولاج) بنجهّزها لكم إحنا بنفس البيانات بعد ما تطلبوها.</p>
+<label>رقمكم للتواصل معانا (واتساب)<input id="cn" inputmode="tel" placeholder="010…"></label>
 <label>صور العروسين (لحد 6)<input id="ph" type="file" accept="image/*" multiple></label>
 <label>الأغنية (ملف MP3)<input id="au" type="file" accept="audio/*"></label>
-<button onclick="preview()">شوف الدعوة</button><button onclick="save()">حمّل ملف الدعوة</button>
+<button onclick="preview()">شوف الدعوة</button><button id="send" onclick="sendOrder()">ابعت الطلب</button><button onclick="save()" style="background:#50615a">حمّل ملف الدعوة</button>
+<p id="sendmsg" role="status" style="font-weight:700;margin-top:8px"></p>
+<p class="note" style="font-size:.9rem;color:#50615a;margin-top:6px">لما تدوسوا «ابعت الطلب» بياناتكم وصوركم والأغنية بتوصل لنا، وهنكلمكم على الواتساب ونبعت لكم لينك الدعوة جاهز تبعتوه للمعازيم.</p>
 </section>
 <section id="plans"><h2>الباقات</h2><div class="packs" id="pl"></div></section>
 <section><h2>أسئلة بتتسأل</h2><details><summary>المعازيم محتاجين ينزلوا تطبيق؟</summary>لا، اللينك بيفتح في المتصفح.</details><details><summary>أقدر أشوف الدعوة قبل ما تتبعت؟</summary>أيوه، دوس "شوف الدعوة".</details></section>
@@ -161,13 +175,15 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <script id="data" type="application/json"></script>
 <script>
 const SHOP='201019564616'; // رقم واتساب البيزنس بتاعك
+// حط هنا لينك الـ Web App اللي بتاخده من Google Apps Script (بينتهي بـ /exec)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyD4rrl2tUC8yB6AEIEg3rb0AIVgtq5zwWH8UXMmIkanOl6pwIJC0JmAOvOmVLxLb5GgA/exec';
 let photos=[],song='',timers=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const read=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
 const shrink=async f=>{const i=new Image();i.src=await read(f);await i.decode();const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
 $('ph').onchange=async e=>photos=await Promise.all([...e.target.files].slice(0,6).map(shrink));
-$('au').onchange=async e=>song=e.target.files[0]?await read(e.target.files[0]):'';
+$('au').onchange=async e=>{const f=e.target.files[0];if(f&&f.size>3e6&&!confirm('ملف الأغنية حجمه '+(f.size/1e6).toFixed(1)+' ميجا، وده هيخلي الدعوة تفتح ببطء على الموبايل. الأفضل تقصّوها لأقل من 3 ميجا. تكملوا بيها برضه؟')){e.target.value='';song='';return}song=f?await read(f):''};
 function order(){open('https://wa.me/'+SHOP+'?text='+encodeURIComponent('عايز أطلب دعوة فرح'))}
 const collect=()=>({g:$('g').value,b:$('b').value,d:$('d').value,v:$('v').value,m:$('m').value,p:$('p').value,w:$('w').value,dr:$('dr').value,th:$('th').value,photos,song});
 function show(o,guest){
@@ -196,12 +212,33 @@ function show(o,guest){
  timers.forEach(clearInterval);tick();slide();timers=[setInterval(tick,1000),setInterval(slide,4000)];
 }
 const preview=()=>show(collect());
+async function sendOrder(){
+ const msg=$('sendmsg'),btn=$('send'),o=collect();
+ o.contact=$('cn').value.trim();o.style=$('th').selectedOptions[0]?.text||o.th;
+ if(!o.g.trim()||!o.b.trim()){msg.textContent='اكتبوا اسم العريس والعروسة الأول';return}
+ if(o.contact.replace(/\D/g,'').length<10){msg.textContent='اكتبوا رقم واتساب صحيح علشان نتواصل معاكم';$('cn').focus();return}
+ if(!SHEET_URL){order();return}
+ btn.disabled=true;msg.style.color='';msg.textContent='جاري إرسال الطلب… متقفلوش الصفحة';
+ try{
+  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});
+  msg.style.color='#2e7d4f';msg.textContent='تم إرسال طلبكم ✓ هنكلمكم على الواتساب قريب';
+ }catch(e){
+  msg.style.color='#a3263f';msg.textContent='حصلت مشكلة في الإرسال. جربوا تاني أو كلمونا على الواتساب';
+ }finally{btn.disabled=false}
+}
 function save(){
  const c=document.documentElement.cloneNode(true);
  c.querySelectorAll('.orn,#cards>*,#design-grid>*').forEach(e=>e.remove());
  c.querySelector('#data').textContent=JSON.stringify(collect()).replace(/</g,'\\u003c');
  c.querySelector('#inv').innerHTML='';c.querySelector('#inv').removeAttribute('style');
- c.querySelector('#site').setAttribute('hidden','');
+ const stub=document.createElement('main');stub.id='site';stub.hidden=true;
+ stub.innerHTML='<input id="g"><input id="b"><input id="d"><input id="v"><input id="m"><textarea id="p"></textarea><input id="dr"><input id="w"><select id="th"></select><input id="ph" type="file"><input id="au" type="file"><div id="pl"></div><div id="design-grid"></div>';
+ c.querySelector('#site').replaceWith(stub);
+ const t='دعوة فرح '+$('g').value+' و '+$('b').value;
+ c.querySelector('meta[name="description"]')?.setAttribute('content','بنتشرف بدعوتكم لفرحنا');
+ c.querySelector('meta[property="og:title"]')?.setAttribute('content',t);
+ c.querySelector('meta[property="og:description"]')?.setAttribute('content','بنتشرف بدعوتكم لفرحنا. افتحوا الدعوة لتفاصيل الميعاد والمكان وتأكيد الحضور.');
+ c.querySelector('meta[property="og:url"]')?.remove();
  c.querySelector('title').textContent='دعوة فرح '+$('g').value+' و '+$('b').value;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+c.outerHTML],{type:'text/html'}));a.download='invitation.html';a.click();
 }
