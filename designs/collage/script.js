@@ -1,11 +1,17 @@
+// بيانات العميل: بتيجي من المحرر في المعاينة، أو من window.ZAFFA في الدعوة النهائية
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const zDate = fallback => { const d = Z.d ? new Date(Z.d) : null; return d && !isNaN(d) ? d : new Date(fallback); };
+const zMap = q => /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const zPlan = () => String(Z.p || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+const zNames = (groom, bride) => [Z.g && Z.g.trim() || groom, Z.b && Z.b.trim() || bride];
 const CONFIG = {
-  bride: 'ليلى',
-  groom: 'آدم',
-  venue: 'اسم القاعة، القاهرة',
-  mapQuery: 'Cairo, Egypt',
+  bride: zNames('', 'ليلى')[1],
+  groom: zNames('آدم', '')[0],
+  venue: Z.v || 'اسم القاعة، القاهرة',
+  mapQuery: Z.v || 'Cairo, Egypt',
   // Cairo is UTC+2 on this day; summer time starts a week later, on 30 April 2027.
-  date: '2027-04-23T19:00:00+02:00',
-  photos: { main: '', second: '' },
+  date: zDate('2027-04-23T19:00:00+02:00').toISOString(),
+  photos: { main: (Z.photos || [])[0] || '', second: (Z.photos || [])[1] || '' },
 };
 
 const $ = id => document.getElementById(id);
@@ -41,7 +47,9 @@ const texts = {
 document.querySelectorAll('[data-text]').forEach(el => { el.textContent = texts[el.dataset.text]; });
 $('names').style.setProperty('--fit', Math.min(1, 13 / (texts.couple.length + 1)));
 document.title = `دعوة زفاف ${texts.couple}`;
-$('map-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapQuery)}`;
+$('map-link').href = zMap(CONFIG.mapQuery);
+if (zPlan().length) document.querySelector('.plan ol').replaceChildren(...zPlan().map(([t, n]) => { const li = document.createElement('li'), tm = document.createElement('time'), d = document.createElement('div'), h = document.createElement('h3'); tm.textContent = t; h.textContent = n; d.append(h); li.append(tm, d); return li; }));
+if (Z.dr) document.querySelector('.dress h2').nextElementSibling.textContent = Z.dr;
 
 /* Opening */
 const content = $('content');
