@@ -87,6 +87,8 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 #site header .btn{font-size:clamp(.8rem,2vw,1rem);padding:10px 16px;margin:4px 0 4px 6px}
 #site header .phone{width:min(290px,100%);height:auto;aspect-ratio:240/480;margin:0 auto}
 .phone b{font-size:clamp(1rem,3vw,1.7rem);text-align:center}
+.sw{display:inline-block;width:38px;height:38px;border-radius:50%;margin:5px;border:2px solid #fff}
+#inv #gc,#inv #gn{max-width:320px;display:block;margin:8px auto}
 </style>
 </head>
 <body>
@@ -94,10 +96,11 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <header><div class="logo">زفّة لينك</div><div class="copy"><p class="tag">استوديو دعوات الأفراح الرقمية</p><h1>فرحكم كله<br>في لينك واحد</h1><p>اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.</p>
 <a class="btn" href="#gallery">اختار تصميمك</a><a class="btn" href="#plans">الباقات والأسعار</a>
 </div>
-<div class="phone royal"><div class="env"><div class="wax">ز</div><b style="position:relative">أحمد و مريم</b></div></div></header>
+<div class="phone"><iframe src="designs/royal/index.html" title="الدعوة الملكية" style="width:100%;height:100%;border:0"></iframe></div>
+</header>
 <section><h2>كل تفصيلة على ذوقكم</h2><div class="chips"><span>الكلام</span><span>الصور</span><span>الموسيقى</span><span>الألوان</span><span>الميعاد</span><span>المكان</span><span>برنامج الفرح</span></div></section>
 <section><h2>دعوتكم في 4 خطوات</h2><ol class="steps"><li><b>اختاروا التصميم</b><p>اتفرجوا وجربوا اللي يعجبكم.</p></li><li><b>ابعتوا بياناتكم</b><p>الأسامي والميعاد والقاعة والصور.</p></li><li><b>راجعوا الدعوة</b><p>ونعدّل أي حاجة قبل التسليم.</p></li><li><b>ابعتوا اللينك</b><p>لكل المعازيم على الواتساب.</p></li></ol></section>
-<section id="gallery"><h2>اختاروا تصميمكم</h2><div class="grid" id="cards"></div></section>
+<section id="gallery"><h2>اختاروا تصميمكم</h2><a class="btn" href="designs/royal/index.html" target="_blank">شوف الدعوة الملكية</a><a class="btn" href="lace.html" target="_blank">جديد: شوف دعوة دانتيل عنابي</a><div class="grid" id="cards"></div></section>
 <section id="make"><h2>جهّزوا دعوتكم</h2>
 <label>اسم العريس<input id="g" value="أحمد"></label>
 <label>اسم العروسة<input id="b" value="مريم"></label>
@@ -107,6 +110,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <label>برنامج الفرح (كل فقرة في سطر)<textarea id="p" rows="3">8:00 استقبال المعازيم
 9:00 زفة العروسين
 10:00 العشا</textarea></label>
+<label>الزي المقترح<input id="dr" value="ألوان هادية وشيك"></label>
 <label>واتساب تأكيد الحضور (بكود الدولة، مثال 2010…)<input id="w" inputmode="numeric"></label>
 <label>التصميم<select id="th"><option value="royal">فوانيس</option><option value="henna">دانتيل عنابي</option><option value="garden">غصن زيتون</option><option value="blush">بيوني</option><option value="night">تحت النجوم</option><option value="ivory">لولي</option></select></label>
 <label>صور العروسين (لحد 6)<input id="ph" type="file" accept="image/*" multiple></label>
@@ -130,7 +134,7 @@ const shrink=async f=>{const i=new Image();i.src=await read(f);await i.decode();
 $('ph').onchange=async e=>photos=await Promise.all([...e.target.files].slice(0,6).map(shrink));
 $('au').onchange=async e=>song=e.target.files[0]?await read(e.target.files[0]):'';
 function order(){open('https://wa.me/'+SHOP+'?text='+encodeURIComponent('عايز أطلب دعوة فرح'))}
-const collect=()=>({g:$('g').value,b:$('b').value,d:$('d').value,v:$('v').value,m:$('m').value,p:$('p').value,w:$('w').value,th:$('th').value,photos,song});
+const collect=()=>({g:$('g').value,b:$('b').value,d:$('d').value,v:$('v').value,m:$('m').value,p:$('p').value,w:$('w').value,dr:$('dr').value,th:$('th').value,photos,song});
 function show(o,guest){
  const el=$('inv'),date=new Date(o.d);
  const map=/^https:\/\//.test(o.m)?o.m:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.v);
@@ -194,11 +198,28 @@ show=(o,guest)=>{
  scratch($('cd').previousElementSibling);
 };
 document.querySelectorAll('.card').forEach(c=>{const t=c.classList[1];c.insertAdjacentHTML('afterbegin',orn(t));c.querySelector('.wax').remove()});
-document.querySelector('.phone .env').insertAdjacentHTML('afterbegin',orn('royal'));
+
 
 // اكتب أسعار ميثاق الحالية هنا بالترتيب، وسعرك هيتحسب أقل منها بـ20 جنيه
 const MARKET=[0,0,0,0];
 $('pl').innerHTML=[['الدعوة الواحدة',30],['الأساسية',60],['المتقدمة',90],['الاحترافية',0]].map(([n,d],i)=>`<div><h3>${n}</h3><p><b>${MARKET[i]?(MARKET[i]-20)+' جنيه':'السعر على الواتساب'}</b><br>${d?'تعديل لمدة '+d+' يوم':'تعديل مدى الحياة'}</p><button onclick="order()">اطلب</button></div>`).join('');
+
+const withExtras=show;
+show=(o,guest)=>{
+ withExtras(o,guest);const el=$('inv'),date=new Date(o.d);
+ const cal=document.createElement('button');cal.textContent='ضيف الميعاد للتقويم';
+ cal.onclick=()=>{const f=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),clean=t=>String(t).replace(/[\r\n,;\\]/g,' ');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZaffaLink//AR','BEGIN:VEVENT','UID:'+Date.now()+'@zaffalink','DTSTAMP:'+f(new Date()),'DTSTART:'+f(date),'DTEND:'+f(new Date(+date+4*36e5)),'SUMMARY:'+clean('فرح '+o.g+' و '+o.b),'LOCATION:'+clean(o.v),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';a.click()};
+ if(!isNaN(date))$('cd').after(cal);
+ if(o.dr)$('cd').parentElement.insertAdjacentHTML('afterend',`<section><h2>الزي المقترح</h2><p>${esc(o.dr)}</p>${['#7b2d42','#c9a54e','#e9d6b1','#8fa58a'].map(c=>`<i class="sw" style="background:${c}"></i>`).join('')}</section>`);
+ if($('yes')){
+  $('yes').insertAdjacentHTML('beforebegin','<select id="gc">'+[1,2,3,4,5].map(n=>`<option value="${n}">عدد الحضور: ${n}</option>`).join('')+'</select>');
+  const send=t=>open('https://wa.me/'+o.w.replace(/\D/g,'')+'?text='+encodeURIComponent(t));
+  $('yes').onclick=()=>$('gn').value.trim()?send('أنا '+$('gn').value+' وهحضر الفرح، عددنا '+$('gc').value):$('gn').focus();
+  const no=document.createElement('button');no.textContent='للأسف مش هقدر';no.onclick=()=>$('gn').value.trim()?send('أنا '+$('gn').value+' وبعتذر عن الحضور، ألف مبروك'):$('gn').focus();$('yes').after(no);
+ }
+};
 if($('data').textContent.trim())show(JSON.parse($('data').textContent),true);
 </script>
 </body>
