@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>زفّة لينك | دعوة فرحك في لينك</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:#f4f6f5;color:#14262b;line-height:1.7}
+h1,h2,h3{font-family:'Aref Ruqaa',serif;line-height:1.4}
+section,header,footer{padding:40px 20px;max-width:640px;margin:auto;text-align:center}
+header h1{font-size:2.6rem;color:#12343b}
+button,.btn{font:700 1rem Tajawal,sans-serif;border:0;border-radius:30px;padding:12px 26px;background:var(--a,#7b2d42);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:6px}
+.plans{display:flex;gap:12px;flex-wrap:wrap}.plans div{flex:1;min-width:200px;border:2px solid #12343b;border-radius:120px 120px 12px 12px;padding:40px 14px 18px}
+label{display:block;text-align:right;margin-top:12px;font-weight:700}
+input,select,textarea{width:100%;padding:11px;border:1px solid #9aacae;border-radius:8px;font:inherit;background:#fff;color:#14262b}
+#inv{position:fixed;inset:0;overflow-y:auto;background:var(--bg);color:var(--t);z-index:5;display:none;text-align:center}
+#inv section{padding:34px 20px}
+.royal{--bg:#10303a;--t:#f4ecd4;--a:#a8841c}
+.henna{--bg:#4d1526;--t:#fbe9e4;--a:#c0703f}
+.garden{--bg:#edf3ea;--t:#24412f;--a:#4f7a5a}
+.door{position:fixed;top:0;bottom:0;width:50%;background:var(--bg);border:10px double var(--a);transition:transform 1.6s ease-in-out;z-index:8}
+.dr{right:0}.dl{left:0}.open .dr{transform:translateX(101%)}.open .dl{transform:translateX(-101%)}
+#seal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9;width:150px;height:150px;border-radius:50%;margin:0}
+.open #seal,.open .hint{display:none}
+.names{font-size:3rem;padding-top:30px}
+.slides{position:relative;width:min(320px,85vw);height:420px;margin:auto;border-radius:200px 200px 16px 16px;overflow:hidden;border:4px solid var(--a)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s,transform 6s}
+.slides img.on{opacity:1;transform:scale(1.14)}
+.count{display:flex;justify-content:center;gap:10px}.count b{display:block;font-size:2rem;min-width:66px;border-bottom:3px solid var(--a)}
+.petal{position:fixed;top:-20px;width:10px;height:14px;background:var(--a);border-radius:100% 0;animation:fall linear infinite;pointer-events:none;z-index:6}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(360deg)}}
+#mus,#close{position:fixed;bottom:10px;z-index:7;padding:8px 16px}#mus{left:6px}#close{right:6px}
+
+html{scroll-behavior:smooth}body{background:#0f1d18;color:#f3ead7;padding-bottom:64px}
+header h1,header,section h2{color:inherit}h2{font-size:2rem;margin-bottom:14px}
+#site{background:radial-gradient(circle at 50% 0,#2a4a3d,#0f1d18 620px)}
+#site section,#site header,#site footer{max-width:960px}
+#site button,#site .btn{background:linear-gradient(135deg,#e7cc86,#a9822f);color:#14261f}
+.logo{font:700 1.5rem 'Aref Ruqaa';color:#e7cc86}
+#site header h1{font-size:clamp(2.4rem,9vw,4rem);color:#f3ead7}
+.phone{width:240px;height:470px;margin:28px auto 0;border:9px solid #05100c;border-radius:38px;box-shadow:0 30px 70px #000a,0 0 0 2px #a9822f;overflow:hidden;position:relative}
+.env{position:absolute;inset:0;background:var(--bg);color:var(--t);display:grid;place-content:center;gap:8px}
+.env:before,.card:before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,#ffffff24 49.6%,var(--a) 50%,transparent 50.4%),linear-gradient(205deg,#ffffff24 49.6%,var(--a) 50%,transparent 50.4%);background-size:100% 45%;background-repeat:no-repeat}
+.wax{width:76px;height:76px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7cc86,#8a671f);color:#2b1d05;display:grid;place-content:center;font:700 1.6rem 'Aref Ruqaa';box-shadow:0 6px 14px #0008;position:relative;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips span{border:1px solid #a9822f;border-radius:30px;padding:6px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{position:relative;height:300px;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--t);display:flex;flex-direction:column;justify-content:end;align-items:center;padding:14px;border:1px solid #a9822f66}
+.card>*{position:relative}.card b{font:700 1.4rem 'Aref Ruqaa'}
+#site .plans div{background:#17291f;border-color:#a9822f}
+#site #make{background:#f6f1e4;color:#14261f;border-radius:28px}
+details{background:#17291f;border-radius:12px;padding:14px;margin:8px 0;text-align:right}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0a1511f2;display:flex;justify-content:space-around;padding:12px;z-index:4}nav a{color:#e7cc86;text-decoration:none;font-weight:700}
+.royal{--bg:#10303a}.blush{--bg:#f7e3e1;--t:#5a2633;--a:#b0687a}.night{--bg:#171a3a;--t:#eee9ff;--a:#8f7fd0}.ivory{--bg:#f7f3e8;--t:#4a3b1c;--a:#a9822f}
+#flap{position:fixed;inset:0;z-index:8;background:var(--bg);transition:transform 1.4s ease-in,opacity 1.4s}
+.open #flap{transform:translateY(105%);opacity:0;pointer-events:none}
+#seal{width:110px;height:110px;font:700 1.2rem 'Aref Ruqaa';background:radial-gradient(circle at 35% 30%,#e7cc86,#8a671f);color:#2b1d05;box-shadow:0 8px 20px #0008}
+.names:before,.names:after{content:'❀';display:block;font-size:1.6rem;color:var(--a)}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.door,.slides img{transition:none}}
+</style>
+</head>
+<body>
+<main id="site">
+<header><div class="logo">زفّة لينك</div><h1>فرحكم يبدأ من أول لينك</h1><p>اختار تصميمك، اكتب بياناتكم، وابعت لمعازيمك دعوة بصوركم وأغنيتكم.</p>
+<a class="btn" href="#gallery">اختار تصميمك</a><a class="btn" href="#plans">الباقات والأسعار</a>
+<div class="phone royal"><div class="env"><div class="wax">ز</div><b style="position:relative">أحمد و مريم</b></div></div></header>
+<section><h2>تقدر تغيّر كل ده</h2><div class="chips"><span>الكلام</span><span>الصور</span><span>الموسيقى</span><span>الألوان</span><span>الميعاد</span><span>المكان</span><span>برنامج الفرح</span></div></section>
+<section id="gallery"><h2>التصاميم</h2><div class="grid" id="cards"></div></section>
+<section id="make"><h2>المحرر</h2>
+<label>اسم العريس<input id="g" value="أحمد"></label>
+<label>اسم العروسة<input id="b" value="مريم"></label>
+<label>ميعاد الفرح<input id="d" type="datetime-local" value="2027-04-15T20:00"></label>
+<label>اسم القاعة<input id="v" value="قاعة اللؤلؤة، القاهرة"></label>
+<label>لينك اللوكيشن من جوجل مابس<input id="m" type="url"></label>
+<label>برنامج الفرح (كل فقرة في سطر)<textarea id="p" rows="3">8:00 استقبال المعازيم
+9:00 زفة العروسين
+10:00 العشا</textarea></label>
+<label>واتساب تأكيد الحضور (بكود الدولة، مثال 2010…)<input id="w" inputmode="numeric"></label>
+<label>التصميم<select id="th"><option value="royal">ليلة ملكي</option><option value="henna">ليلة الحنة</option><option value="garden">جنينة</option><option value="blush">ورد بلدي</option><option value="night">تحت النجوم</option><option value="ivory">عاجي ودهبي</option></select></label>
+<label>صور العروسين (لحد 6)<input id="ph" type="file" accept="image/*" multiple></label>
+<label>الأغنية (ملف MP3)<input id="au" type="file" accept="audio/*"></label>
+<button onclick="preview()">شوف الدعوة</button><button onclick="save()">حمّل ملف الدعوة</button>
+</section>
+<section id="plans"><h2>الباقات</h2><div class="plans">
+<div><h3>الفرحة</h3><p><b>199 جنيه</b><br>تصميم، صور، عداد، لوكيشن</p></div>
+<div><h3>الليلة الكبيرة</h3><p><b>349 جنيه</b><br>كل اللي فات + أغنيتكم وبرنامج الفرح وتأكيد الحضور</p></div></div>
+<button onclick="order()">اطلب على واتساب</button></section>
+<section><h2>أسئلة بتتسأل</h2><details><summary>المعازيم محتاجين ينزلوا تطبيق؟</summary>لا، اللينك بيفتح في المتصفح.</details><details><summary>أقدر أشوف الدعوة قبل ما تتبعت؟</summary>أيوه، دوس "شوف الدعوة".</details></section>
+<footer>زفّة لينك</footer>
+<nav><a href="#site">الرئيسية</a><a href="#gallery">التصاميم</a><a href="#make">المحرر</a><a href="#" onclick="order();return false">واتساب</a></nav>
+</main>
+<div id="inv"></div>
+<script id="data" type="application/json"></script>
+<script>
+const SHOP='201000000000'; // رقم واتساب البيزنس بتاعك
+let photos=[],song='',timers=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+const shrink=async f=>{const i=new Image();i.src=await read(f);await i.decode();const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
+$('ph').onchange=async e=>photos=await Promise.all([...e.target.files].slice(0,6).map(shrink));
+$('au').onchange=async e=>song=e.target.files[0]?await read(e.target.files[0]):'';
+function order(){open('https://wa.me/'+SHOP+'?text='+encodeURIComponent('عايز أطلب دعوة فرح'))}
+const collect=()=>({g:$('g').value,b:$('b').value,d:$('d').value,v:$('v').value,m:$('m').value,p:$('p').value,w:$('w').value,th:$('th').value,photos,song});
+function show(o,guest){
+ const el=$('inv'),date=new Date(o.d);
+ const map=/^https:\/\//.test(o.m)?o.m:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.v);
+ el.className=o.th;el.style.display='block';
+ el.innerHTML=`<div id="flap" class="env"></div><button id="seal">افتح<br>الدعوة</button>
+ <h1 class="names">${esc(o.g)} و ${esc(o.b)}</h1><p>بنتشرف بحضوركم فرحنا</p>
+ ${o.photos.length?`<section><div class="slides">${o.photos.map(s=>`<img src="${esc(s)}" alt="صورة العروسين">`).join('')}</div></section>`:''}
+ <section><h2>${isNaN(date)?'':date.toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'short'})}</h2><div class="count" id="cd"></div></section>
+ <section><h2>المكان</h2><p>${esc(o.v)}</p><a class="btn" target="_blank" rel="noopener" href="${esc(map)}">افتح اللوكيشن</a></section>
+ <section><h2>برنامج الليلة</h2>${o.p.split('\n').map(l=>`<p>${esc(l)}</p>`).join('')}</section>
+ ${o.w?`<section><h2>هتنورونا؟</h2><input id="gn" placeholder="اسمك"><button id="yes">أكد حضورك</button></section>`:''}
+ <section style="padding-bottom:80px">صُنعت بحب في زفّة لينك</section>
+ ${o.song?`<audio id="a" loop src="${esc(o.song)}"></audio><button id="mus">الموسيقى</button>`:''}
+ ${guest?'':'<button id="close">رجوع للتعديل</button>'}
+ ${Array.from({length:14},(_,i)=>`<i class="petal" style="right:${i*7+3}%;animation-duration:${6+i%5}s;animation-delay:${i*.6}s"></i>`).join('')}`;
+ el.scrollTop=0;
+ $('seal').onclick=()=>{el.classList.add('open');$('a')?.play().catch(()=>{})};
+ if($('mus'))$('mus').onclick=()=>$('a').paused?$('a').play():$('a').pause();
+ if($('close'))$('close').onclick=()=>{timers.forEach(clearInterval);el.innerHTML='';el.style.display='none'};
+ if($('yes'))$('yes').onclick=()=>open('https://wa.me/'+o.w.replace(/\D/g,'')+'?text='+encodeURIComponent('أنا '+$('gn').value+' وهحضر الفرح إن شاء الله'));
+ const imgs=el.querySelectorAll('.slides img');let n=0;
+ const tick=()=>{let s=Math.max(0,(date-Date.now())/1000|0)||0;$('cd').innerHTML=[['يوم',86400],['ساعة',3600],['دقيقة',60],['ثانية',1]].map(([l,u])=>{const x=s/u|0;s%=u;return `<div><b>${x}</b>${l}</div>`}).join('')};
+ const slide=()=>{if(!imgs.length)return;imgs.forEach(i=>i.classList.remove('on'));imgs[n++%imgs.length].classList.add('on')};
+ timers.forEach(clearInterval);tick();slide();timers=[setInterval(tick,1000),setInterval(slide,4000)];
+}
+const preview=()=>show(collect());
+$('cards').innerHTML=[...$('th').options].map(o=>`<div class="card ${o.value}"><div class="wax">ز</div><p></p><b>${o.text}</b><button onclick="pick('${o.value}')">جرّب التصميم</button></div>`).join('');
+function pick(t){$('th').value=t;preview()}
+function save(){
+ const c=document.documentElement.cloneNode(true);
+ c.querySelector('#data').textContent=JSON.stringify(collect()).replace(/</g,'\\u003c');
+ c.querySelector('#inv').innerHTML='';c.querySelector('#inv').removeAttribute('style');
+ c.querySelector('#site').setAttribute('hidden','');
+ c.querySelector('title').textContent='دعوة فرح '+$('g').value+' و '+$('b').value;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>'+c.outerHTML],{type:'text/html'}));a.download='invitation.html';a.click();
+}
+if($('data').textContent.trim())show(JSON.parse($('data').textContent),true);
+</script>
+</body>
+</html>
