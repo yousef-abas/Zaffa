@@ -271,7 +271,7 @@ function show(o,guest){
  timers.forEach(clearInterval);tick();slide();timers=[setInterval(tick,1000),setInterval(slide,4000)];
 }
 // التصاميم اللي بتقرا بيانات العميل وتتعرض كاملة في المعاينة
-const FULL=['peony','doors','royal','collage'];
+const FULL=['peony','doors','royal','collage','garden','pink-peony'];
 function preview(){
  const o=collect();
  if(!FULL.includes(o.design))return show(o);
