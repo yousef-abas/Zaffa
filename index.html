@@ -220,6 +220,10 @@ show=(o,guest)=>{
   const no=document.createElement('button');no.textContent='للأسف مش هقدر';no.onclick=()=>$('gn').value.trim()?send('أنا '+$('gn').value+' وبعتذر عن الحضور، ألف مبروك'):$('gn').focus();$('yes').after(no);
  }
 };
+
+// الدعوة جوه الموبايل بتتعرض بمقاس شاشة حقيقي وتتصغر
+const mini=document.querySelector('.phone iframe');
+if(mini){const fit=()=>{const k=mini.parentElement.clientWidth/390;mini.style.cssText=`width:390px;height:${mini.parentElement.clientHeight/k}px;border:0;position:absolute;top:0;left:0;transform-origin:0 0;transform:scale(${k})`};addEventListener('resize',fit);addEventListener('load',fit);fit()}
 if($('data').textContent.trim())show(JSON.parse($('data').textContent),true);
 </script>
 </body>

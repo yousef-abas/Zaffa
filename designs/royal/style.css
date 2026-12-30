@@ -105,3 +105,14 @@ section:not(.wine):not(.hero) h2{background-image:linear-gradient(100deg,#6b4c1c
 .hero{padding-top:110px}
 .hero .corner{width:200px}.hero .tl{top:24px;left:-24px}.hero .tr{top:24px;right:-24px}.hero .bl{bottom:-8px;left:-24px}.hero .br{bottom:-8px;right:-24px}
 .hero .frame{padding-bottom:110px}
+
+/* مقاس أول جزء على الموبايل */
+.hero{min-height:100vh;min-height:100svh;padding:clamp(60px,10vh,100px) 6vw 30px}
+.frame{padding:30px 14px clamp(60px,9vh,100px)}
+.frame h1{font-size:clamp(44px,14vw,76px)}
+.and{font-size:clamp(28px,8vw,44px)}
+.bism{font-size:clamp(14px,4.4vw,19px)}.intro{font-size:clamp(16px,4.8vw,21px)}
+.hero .corner{width:min(38vw,180px)}
+.hero .tl,.hero .tr{top:20px}.hero .tl,.hero .bl{left:-14px}.hero .tr,.hero .br{right:-14px}
+.frame .divider,.hero .divider{width:min(60%,230px)}
+#cover .corner{width:min(50vw,230px)}
