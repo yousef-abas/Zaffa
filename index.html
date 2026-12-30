@@ -89,6 +89,22 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 .phone b{font-size:clamp(1rem,3vw,1.7rem);text-align:center}
 .sw{display:inline-block;width:38px;height:38px;border-radius:50%;margin:5px;border:2px solid #fff}
 #inv #gc,#inv #gn{max-width:320px;display:block;margin:8px auto}
+
+/* كروت التصاميم الكاملة، منفصلة عن أشكال المحرر */
+.design-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px;text-align:center}
+.design-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 18px 20px;background:#faf7ee;color:#1d352d;border:1px solid #ddcbb0;border-radius:24px;box-shadow:0 12px 28px #0003;overflow:hidden}
+.design-card h3{font-size:1.65rem;color:#1d352d}.design-card .design-description{font-size:.94rem;line-height:1.7;color:#50615a;min-height:4.8em}
+.design-badge{position:absolute;top:16px;right:16px;z-index:1;background:#a44f62;color:white;border-radius:30px;padding:4px 15px;font-size:.8rem;font-weight:700}
+.design-phone{width:min(152px,65%);aspect-ratio:390/850;border:6px solid #102019;border-radius:23px;background:#eee7da;color:#1d352d;overflow:hidden;box-shadow:0 12px 18px #25332a44}
+.design-phone img{width:100%;height:100%;object-fit:cover;display:block}
+#site .design-card .design-view,#site .design-card .design-order{width:100%;margin:0;border-radius:30px;padding:10px 15px;font:700 .95rem Tajawal,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+#site .design-card .design-view{background:#fffdf7;color:#264337;border:1px solid #d3d5ca}
+#site .design-card .design-order{background:linear-gradient(120deg,#e9d08c,#c49b46);color:#2a260f;border:0}
+.design-empty{min-height:190px;justify-content:center;border:1px dashed #c8b89b;background:#f4f0e6;color:#617068;box-shadow:none}
+.design-empty .coming-mark{font:2rem 'Aref Ruqaa',serif;color:#a68b56}.design-empty h3{font-size:1.3rem}
+.editor-themes-heading{margin:48px 0 20px;font-size:1.5rem;color:#f3ead7}
+.design-card a:focus-visible,.design-card button:focus-visible{outline:3px solid #b47928;outline-offset:3px}
+@media(max-width:575px){.design-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.design-card{padding:18px 10px;gap:10px}.design-card h3{font-size:1.25rem}.design-card .design-description{min-height:6.5em;font-size:.85rem}.design-phone{width:min(126px,85%)}.design-empty{min-height:150px}.design-badge{top:10px;right:10px;font-size:.7rem;padding:3px 9px}}
 </style>
 </head>
 <body>
@@ -96,11 +112,16 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <header><div class="logo">زفّة لينك</div><div class="copy"><p class="tag">استوديو دعوات الأفراح الرقمية</p><h1>فرحكم كله<br>في لينك واحد</h1><p>اختاروا التصميم، اكتبوا بياناتكم، وابعتوا لحبايبكم دعوة بصوركم وأغنيتكم ومكان القاعة.</p>
 <a class="btn" href="#gallery">اختار تصميمك</a><a class="btn" href="#plans">الباقات والأسعار</a>
 </div>
-<div class="phone"><iframe src="designs/royal/index.html" title="الدعوة الملكية" style="width:100%;height:100%;border:0"></iframe></div>
+<div class="phone"><iframe src="designs/peony/index.html" title="معاينة دعوة البيوني" style="width:100%;height:100%;border:0"></iframe></div>
 </header>
 <section><h2>كل تفصيلة على ذوقكم</h2><div class="chips"><span>الكلام</span><span>الصور</span><span>الموسيقى</span><span>الألوان</span><span>الميعاد</span><span>المكان</span><span>برنامج الفرح</span></div></section>
 <section><h2>دعوتكم في 4 خطوات</h2><ol class="steps"><li><b>اختاروا التصميم</b><p>اتفرجوا وجربوا اللي يعجبكم.</p></li><li><b>ابعتوا بياناتكم</b><p>الأسامي والميعاد والقاعة والصور.</p></li><li><b>راجعوا الدعوة</b><p>ونعدّل أي حاجة قبل التسليم.</p></li><li><b>ابعتوا اللينك</b><p>لكل المعازيم على الواتساب.</p></li></ol></section>
-<section id="gallery"><h2>اختاروا تصميمكم</h2><a class="btn" href="designs/royal/index.html" target="_blank">شوف الدعوة الملكية</a><a class="btn" href="designs/doors/index.html" target="_blank">شوف دعوة الأبواب الملكية</a><div class="grid" id="cards"></div></section>
+<section id="gallery"><h2>اختاروا تصميمكم</h2><div class="design-grid" id="design-grid">
+  <article class="design-card featured"><span class="design-badge">جديد</span><div class="design-phone"><img src="previews/peony.jpg" alt="ظرف دانتيل بشريطة خضرا وختم" loading="lazy"></div><h3>البيوني</h3><p class="design-description">ظرف دانتيل وورد بيوني ولؤلؤ، مع موسيقى شوبان وتفاصيل الفرح.</p><a class="design-view" href="designs/peony/index.html" target="_blank" rel="noopener">شوف الدعوة</a><button class="design-order" type="button" data-name="البيوني">اطلب التصميم</button></article>
+  <article class="design-card"><div class="design-phone"><img src="previews/doors.jpg" alt="أبواب ملكية باللون الأزرق والذهبي" loading="lazy"></div><h3>الأبواب الملكية</h3><p class="design-description">أبواب ملكية وورد وإطار ذهبي لدعوة بطابع فخم.</p><a class="design-view" href="designs/doors/index.html" target="_blank" rel="noopener">شوف الدعوة</a><button class="design-order" type="button" data-name="الأبواب الملكية">اطلب التصميم</button></article>
+  <article class="design-card"><div class="design-phone"><img src="previews/royal.jpg" alt="دعوة دانتيل باللون العنابي" loading="lazy"></div><h3>الدانتيل العنابي</h3><p class="design-description">دعوة دانتيل بلون عنابي ولمسات كلاسيكية.</p><a class="design-view" href="designs/royal/index.html" target="_blank" rel="noopener">شوف الدعوة</a><button class="design-order" type="button" data-name="الدانتيل العنابي">اطلب التصميم</button></article>
+</div>
+<h3 class="editor-themes-heading">جرّب أشكال المحرر</h3><div class="grid" id="cards"></div></section>
 <section id="make"><h2>جهّزوا دعوتكم</h2>
 <label>اسم العريس<input id="g" value="أحمد"></label>
 <label>اسم العروسة<input id="b" value="مريم"></label>
@@ -165,7 +186,7 @@ $('cards').innerHTML=[...$('th').options].map(o=>`<div class="card ${o.value}"><
 function pick(t){$('th').value=t;preview()}
 function save(){
  const c=document.documentElement.cloneNode(true);
- c.querySelectorAll('.orn,#cards>*').forEach(e=>e.remove());
+ c.querySelectorAll('.orn,#cards>*,#design-grid>*').forEach(e=>e.remove());
  c.querySelector('#data').textContent=JSON.stringify(collect()).replace(/</g,'\\u003c');
  c.querySelector('#inv').innerHTML='';c.querySelector('#inv').removeAttribute('style');
  c.querySelector('#site').setAttribute('hidden','');
@@ -220,6 +241,22 @@ show=(o,guest)=>{
   const no=document.createElement('button');no.textContent='للأسف مش هقدر';no.onclick=()=>$('gn').value.trim()?send('أنا '+$('gn').value+' وبعتذر عن الحضور، ألف مبروك'):$('gn').focus();$('yes').after(no);
  }
 };
+
+
+// المعرض منفصل عن ستايلات المحرر ويمكن إكماله حتى 12 تصميمًا.
+const designGrid=document.getElementById('design-grid');
+if(designGrid){
+  const remaining=Math.max(0,12-designGrid.querySelectorAll('.design-card').length);
+  for(let i=0;i<remaining;i++){
+    const el=document.createElement('article'); el.className='design-card design-empty';
+    el.innerHTML='<span class="coming-mark" aria-hidden="true">✧</span><h3>تصميم قريبًا</h3><p>تصميم جديد بنجهزه ليكم</p>';
+    designGrid.appendChild(el);
+  }
+  designGrid.querySelectorAll('.design-order').forEach(button=>button.addEventListener('click',()=>{
+    const text='عايز أطلب تصميم '+button.dataset.name;
+    window.open('https://wa.me/'+SHOP+'?text='+encodeURIComponent(text),'_blank','noopener');
+  }));
+}
 
 // الدعوة جوه الموبايل بتتعرض بمقاس شاشة حقيقي وتتصغر
 const mini=document.querySelector('.phone iframe');

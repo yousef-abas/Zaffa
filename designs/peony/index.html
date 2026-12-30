@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة زفاف آدم ونور</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<button id="env" type="button" aria-label="افتح الدعوة">
+  <span class="back"></span>
+  <span class="flap"></span>
+  <span class="ribbon"></span>
+  <img class="bow" src="assets/bow.png" alt="">
+  <img class="seal" src="assets/seal.png" alt="">
+  <span class="tap">المس الختم لفتح الدعوة</span>
+</button>
+<canvas id="petals" aria-hidden="true"></canvas>
+<button id="mute" type="button" hidden aria-label="الموسيقى">♫</button>
+<audio id="music" src="assets/chopin.mp3" loop preload="none"></audio>
+
+<main inert>
+  <section class="hero">
+    <img class="flower b1 sway" src="assets/bouquet.png" alt="">
+    <img class="flower b2 sway" src="assets/bouquet.png" alt="">
+    <svg class="pearls" data-drop="0"></svg>
+    <p>بسم الله الرحمن الرحيم</p>
+    <p>نتشرف بدعوتكم لحضور حفل زفاف</p>
+    <h1><span>آدم</span><i>و</i><span>نور</span></h1>
+    <p class="big" id="heroDate"></p>
+  </section>
+
+  <div class="lace"></div>
+  <section class="rv">
+    <h2>الموعد</h2>
+    <p class="big" id="date"></p>
+    <p id="time"></p>
+    <div class="count">
+      <div><b id="d"></b>يوم</div><div><b id="h"></b>ساعة</div><div><b id="m"></b>دقيقة</div><div><b id="s"></b>ثانية</div>
+    </div>
+  </section>
+
+  <section class="rv alt">
+    <img class="flower one l sway" src="assets/peony.png" alt="">
+    <h2>برنامج الحفل</h2>
+    <ol id="program"></ol>
+  </section>
+
+  <div class="lace"></div>
+  <section class="rv">
+    <img class="flower one r sway" src="assets/peony.png" alt="">
+    <h2>المكان</h2>
+    <p class="big" id="venue"></p>
+    <p id="address"></p>
+    <a class="btn" id="map" target="_blank" rel="noopener">الاتجاهات على خرائط جوجل</a>
+  </section>
+
+  <section class="rv alt">
+    <svg class="pearls" data-drop="1"></svg>
+    <h2>ألوان الإطلالة</h2>
+    <p>يسعدنا أن تشاركونا ألوان ليلتنا</p>
+    <ul class="colors">
+      <li style="--c:#34624a">أخضر زمردي</li>
+      <li style="--c:#a9bb9a">أخضر مريمي</li>
+      <li style="--c:#e9b3b6">وردي بيوني</li>
+      <li style="--c:#dcc08c">شامبين</li>
+    </ul>
+  </section>
+
+  <div class="lace"></div>
+  <section class="rv">
+    <img class="flower one l sway" src="assets/peony.png" alt="">
+    <h2>ملاحظات لضيوفنا</h2>
+    <ul class="notes">
+      <li>نرجو الحضور قبل بدء الحفل بنصف ساعة</li>
+      <li>اللون الأبيض للعروسة وحدها</li>
+      <li>الدعوة شخصية، ونرجو تأكيد عدد الحضور</li>
+      <li>نحب صوركم، وننتظر مشاركتها معنا</li>
+    </ul>
+  </section>
+
+  <section class="rv alt">
+    <h2>تأكيد الحضور</h2>
+    <form id="rsvp">
+      <input name="name" placeholder="الاسم الكريم" aria-label="الاسم" required>
+      <div class="choice">
+        <label><input type="radio" name="go" value="yes" checked><span>سأحضر بإذن الله</span></label>
+        <label><input type="radio" name="go" value="no"><span>أعتذر عن الحضور</span></label>
+      </div>
+      <select name="n" aria-label="عدد الحضور"><option value="1">شخص واحد</option><option value="2">شخصان</option><option value="3">ثلاثة</option><option value="4">أربعة</option></select>
+      <button class="btn">إرسال</button>
+    </form>
+    <p id="thanks" role="status"></p>
+  </section>
+
+  <section class="end rv">
+    <img class="flower b3 sway" src="assets/bouquet.png" alt="">
+    <p class="big">حضوركم يكمّل فرحتنا</p>
+    <p class="sign">آدم و نور</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
