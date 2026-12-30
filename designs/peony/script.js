@@ -1,9 +1,15 @@
 history.scrollRestoration = 'manual';
-const WEDDING = new Date('2027-04-23T19:30:00+02:00');
-const VENUE = 'اسم القاعة';
-const ADDRESS = 'القاهرة، مصر';
-const MAP_QUERY = 'Cairo, Egypt';
-const PROGRAM = [['٧:٣٠', 'استقبال الضيوف'], ['٨:٠٠', 'عقد القران'], ['٩:٠٠', 'زفة العروسين'], ['١٠:٠٠', 'العشاء'], ['١١:٠٠', 'تقطيع التورتة والسهرة']];
+// بيانات العميل: بتيجي من المحرر في المعاينة، أو من window.ZAFFA في الدعوة النهائية
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const zDate = fallback => { const d = Z.d ? new Date(Z.d) : null; return d && !isNaN(d) ? d : new Date(fallback); };
+const zMap = q => /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const zPlan = () => String(Z.p || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+const zNames = (groom, bride) => [Z.g && Z.g.trim() || groom, Z.b && Z.b.trim() || bride];
+const WEDDING = zDate('2027-04-23T19:30:00+02:00');
+const VENUE = Z.v || 'اسم القاعة';
+const ADDRESS = Z.v ? '' : 'القاهرة، مصر';
+const MAP_QUERY = Z.v || 'Cairo, Egypt';
+const PROGRAM = zPlan().length ? zPlan() : [['٧:٣٠', 'استقبال الضيوف'], ['٨:٠٠', 'عقد القران'], ['٩:٠٠', 'زفة العروسين'], ['١٠:٠٠', 'العشاء'], ['١١:٠٠', 'تقطيع التورتة والسهرة']];
 
 const $ = s => document.querySelector(s);
 const ar = n => n.toLocaleString('ar-EG', { useGrouping: false });
@@ -11,8 +17,13 @@ $('#date').textContent = $('#heroDate').textContent = WEDDING.toLocaleDateString
 $('#time').textContent = 'من الساعة ' + WEDDING.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Cairo' });
 $('#venue').textContent = VENUE;
 $('#address').textContent = ADDRESS;
-$('#map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP_QUERY);
-$('#program').innerHTML = PROGRAM.map(([t, n]) => `<li><time>${t}</time><i></i><span>${n}</span></li>`).join('');
+$('#map').href = zMap(MAP_QUERY);
+const [GROOM, BRIDE] = zNames('آدم', 'نور');
+document.querySelectorAll('.hero h1 span').forEach((s, i) => s.textContent = i ? BRIDE : GROOM);
+$('.sign').textContent = GROOM + ' و ' + BRIDE;
+document.title = 'دعوة زفاف ' + GROOM + ' و' + BRIDE;
+if (Z.dr) $('.colors').previousElementSibling.textContent = Z.dr;
+$('#program').replaceChildren(...PROGRAM.map(([t, n]) => { const li = document.createElement('li'), tm = document.createElement('time'), sp = document.createElement('span'); tm.textContent = t; sp.textContent = n; li.append(tm, document.createElement('i'), sp); return li; }));
 function tick() {
   const t = Math.max(0, Math.floor((WEDDING - Date.now()) / 1000));
   $('#d').textContent = ar(Math.floor(t / 86400));
@@ -36,6 +47,7 @@ document.querySelectorAll('.pearls').forEach(svg => {
 });
 
 const music = $('#music'), mute = $('#mute');
+if (Z.song) music.src = Z.song;
 const play = () => music.play().then(() => mute.classList.remove('off'), () => mute.classList.add('off'));
 mute.onclick = () => music.paused ? play() : (music.pause(), mute.classList.add('off'));
 
@@ -56,7 +68,13 @@ $('#env').onclick = () => {
 $('#rsvp').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  $('#thanks').textContent = (f.get('go') === 'yes' ? 'في انتظاركم يا ' : 'هنفتقدكم يا ') + f.get('name').trim() + ' (نسخة تجريبية: الرد لسه مش بيتحفظ)';
+  const name = f.get('name').trim(), yes = f.get('go') === 'yes', wa = String(Z.w || '').replace(/\D/g, '');
+  if (wa) {
+    open('https://wa.me/' + wa + '?text=' + encodeURIComponent('أنا ' + name + (yes ? ' وهحضر الفرح، عددنا ' + f.get('n') : ' وبعتذر عن الحضور، ألف مبروك')));
+    $('#thanks').textContent = 'كمّل الإرسال من الواتساب';
+    return;
+  }
+  $('#thanks').textContent = (yes ? 'في انتظاركم يا ' : 'هنفتقدكم يا ') + name + ' (نسخة تجريبية: الرد لسه مش بيتحفظ)';
 };
 
 const cv = $('#petals'), c = cv.getContext('2d');
