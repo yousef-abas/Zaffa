@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة زفاف آدم ونور</title>
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<button id="doors" type="button" aria-label="افتح الدعوة">
+  <span class="door l"></span><span class="door r"></span>
+  <span class="medallion"><img src="assets/crown.png" alt=""></span>
+  <span class="tap">المس لفتح الأبواب</span>
+</button>
+<canvas id="glow" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero">
+    <img class="corner tl" src="assets/corner.png" alt=""><img class="corner br" src="assets/corner.png" alt="">
+    <img class="corner tr" src="assets/corner.png" alt=""><img class="corner bl" src="assets/corner.png" alt="">
+    <div class="card">
+      <p class="bism gold">بسم الله الرحمن الرحيم</p>
+      <p>نتشرف بدعوتكم لحضور حفل زفاف</p>
+      <h1 class="gold"><span>آدم</span><i>و</i><span>نور</span></h1>
+    </div>
+  </section>
+
+  <section class="rv">
+    <img class="crest" src="assets/crest.png" alt="">
+    <h2 class="gold">موعد الحفل</h2>
+    <p class="big" id="date"></p>
+    <p id="time"></p>
+    <div class="count">
+      <div><b id="d"></b>يوم</div><div><b id="h"></b>ساعة</div><div><b id="m"></b>دقيقة</div><div><b id="s"></b>ثانية</div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <img class="crest" src="assets/crest.png" alt="">
+    <h2 class="gold">المكان</h2>
+    <div class="framed"><p class="big" id="venue"></p><p id="address"></p></div>
+    <a class="btn" id="map" target="_blank" rel="noopener">الاتجاهات على خرائط جوجل</a>
+  </section>
+
+  <section class="rv">
+    <img class="crest" src="assets/crest.png" alt="">
+    <h2 class="gold">زي أصحاب العروسين</h2>
+    <div class="squad">
+      <h3>صحاب العروسة</h3>
+      <img class="bridesmaids" src="assets/bridesmaids.png" alt="فساتين صحاب العروسة">
+      <p>فستان طويل شامبين دهبي<br>وبوكيه ورد أبيض</p>
+      <div class="dots"><i style="--c:#f3dfa8"></i><i style="--c:#c9a35a"></i><i style="--c:#fffdf6"></i></div>
+    </div>
+    <div class="squad">
+      <h3>صحاب العريس</h3>
+      <img class="groomsmen" src="assets/groomsmen.png" alt="بدل صحاب العريس">
+      <p>بدلة كحلي وقميص أبيض<br>وببيون دهبي</p>
+      <div class="dots"><i style="--c:#14214d"></i><i style="--c:#fffdf6"></i><i style="--c:#c9a35a"></i></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <img class="crest" src="assets/crest.png" alt="">
+    <h2 class="gold">تأكيد الحضور</h2>
+    <p>يسعدنا تأكيد حضوركم</p>
+    <form id="rsvp">
+      <input name="name" placeholder="الاسم الكريم" aria-label="الاسم" required>
+      <button class="btn">أؤكد حضوري</button>
+    </form>
+    <p id="thanks" role="status"></p>
+  </section>
+
+  <section class="end rv">
+    <img class="corner bl" src="assets/corner.png" alt=""><img class="corner br" src="assets/corner.png" alt="">
+    <img class="crest" src="assets/crest.png" alt="">
+    <p class="big">حضوركم يزيد ليلتنا نورًا<br>ودعواتكم أغلى هدية</p>
+    <p class="sign gold">آدم و نور</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

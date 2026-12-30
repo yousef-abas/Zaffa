@@ -1,0 +1,69 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#030a24;color:#f3e6c4;font:21px/1.9 Amiri,serif;text-align:center}
+body.locked{overflow:hidden;height:100vh}
+main{max-width:480px;margin:auto;overflow:hidden;background:url(assets/damask.png) 0 0/200px,radial-gradient(ellipse 120% 40% at 50% 25%,#173a8f,transparent),#08184d;background-blend-mode:soft-light,normal,normal;box-shadow:0 0 80px #000}
+section{position:relative;min-height:80svh;padding:70px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 45%,#1d45a866,transparent 70%)}
+.gold{background:linear-gradient(105deg,#8d6424 0,#f9e6ac 22%,#c59a48 40%,#fff6cf 55%,#a67b2f 75%,#f1d58d 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 2px #000a);animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+h2{font-size:40px;line-height:1.7}
+.big{font-size:27px;font-weight:700}
+.crest{width:270px;max-width:90%;filter:drop-shadow(0 8px 10px #0009)}
+
+.hero{min-height:max(100svh,760px);padding:120px 30px;isolation:isolate}
+.card{position:relative;z-index:1;width:100%;max-width:370px;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 10px;border:30px solid transparent;border-image:url(assets/frame.png) 60 fill/30px;background:none}
+.card::before{content:"";position:absolute;inset:-9px;z-index:-1;background:url(assets/damask.png) 0 0/160px,radial-gradient(ellipse at 50% 40%,#132f7e,#050f38 80%);background-blend-mode:soft-light,normal;box-shadow:inset 0 0 40px #000c}
+.card{border-image:url(assets/frame.png) 60/30px;filter:drop-shadow(0 22px 26px #000a)}
+.bism{font-size:22px}
+h1{font:400 76px/1.75 Gulzar,serif;margin-top:6px}
+h1 span,h1 i{display:block}
+h1 i{font:400 34px/1.2 Amiri}
+.corner{position:absolute;width:220px;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 12px #000a)}
+.tl{top:-14px;left:-20px}.tr{top:-14px;right:-20px;scale:-1 1}.bl{bottom:-14px;left:-20px;scale:1 -1}.br{bottom:-14px;right:-20px;scale:-1 -1}
+.hero .tr,.hero .bl{width:150px}
+
+.count{display:flex;gap:10px}
+.count div{width:74px;padding:10px 0 6px;font-size:16px;border:1px solid #c9a35a;border-radius:40px 40px 6px 6px;background:linear-gradient(#173581,#07133f);box-shadow:inset 0 0 0 3px #07133f,inset 0 0 0 4px #c9a35a88,0 12px 20px #0008}
+.count b{display:block;font-size:30px;line-height:1.5;color:#f6dfa0}
+.framed{width:100%;padding:18px;border:30px solid transparent;border-image:url(assets/frame.png) 60/30px;filter:drop-shadow(0 14px 18px #0009)}
+.btn{display:inline-block;padding:11px 34px;border:0;border-radius:40px;font:700 20px Amiri,serif;color:#1d1503;text-decoration:none;cursor:pointer;background:linear-gradient(#fdeeb9,#d4ab55 45%,#9b7128 55%,#e9cc80);box-shadow:inset 0 2px 1px #fff9,inset 0 -3px 4px #0006,0 0 0 3px #08184d,0 0 0 4px #c9a35a,0 14px 26px #000a;transition:translate .25s,filter .25s}
+.btn:hover{translate:0 -2px;filter:brightness(1.12)}
+form{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+input{width:100%;max-width:300px;padding:10px;text-align:center;font:inherit;color:inherit;background:#06123acc;border:1px solid #c9a35a;border-radius:8px}
+.end{min-height:100svh;padding-bottom:200px}
+.sign{font:400 46px/2.4 Gulzar}
+.rv>:not(.corner){opacity:0;translate:0 30px;transition:opacity 1.2s,translate 1.2s}
+.rv.show>:not(.corner){opacity:1;translate:0 0}
+
+#glow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#doors{position:fixed;inset:0;z-index:10;width:100%;max-width:480px;margin:auto;border:0;background:none;cursor:pointer;perspective:1300px;direction:ltr;color:#f8e6b0;font:22px Amiri,serif;transition:opacity 1s 2.4s,visibility 1s 2.4s}
+#doors::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fff8dc,#e8c46c 25%,#08184d 70%);transition:opacity 1.4s 1.9s}
+.door{position:absolute;top:0;bottom:0;width:50%;background:center/100% 100%;transition:rotate 0s,transform 3s cubic-bezier(.6,.05,.25,1),filter 3s}
+.l{left:0;transform-origin:left;background-image:url(assets/door-l.jpg)}
+.r{right:0;transform-origin:right;background-image:url(assets/door-r.jpg)}
+.medallion{position:absolute;top:26%;left:50%;translate:-50% -50%;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;direction:rtl;background:radial-gradient(circle at 35% 30%,#2b56bd,#07133f 75%);border:5px solid #d6b267;box-shadow:inset 0 0 0 3px #07133f,inset 0 0 0 5px #e8cc85,0 0 40px #ffd97a88,0 10px 20px #000b;transition:opacity .5s}
+.medallion img{width:72px}
+.tap{position:absolute;left:0;right:0;bottom:8%;text-shadow:0 2px 8px #000;animation:pulse 2s ease-in-out infinite;direction:rtl}
+@keyframes pulse{50%{opacity:.45}}
+.open .l{transform:rotateY(-105deg);filter:brightness(.55)}
+.open .r{transform:rotateY(105deg);filter:brightness(.55)}
+.open .medallion,.open .tap{opacity:0;animation:none}
+#doors.open::before{opacity:0}
+#doors.open{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.squad{width:100%;max-width:360px;padding:22px 16px 24px;color:#14214d;background:radial-gradient(circle at 50% 30%,#fffaf0,#efe2c2);border-radius:180px 180px 14px 14px;box-shadow:inset 0 0 0 6px #fbf3df,inset 0 0 0 8px #c9a35a,0 20px 30px #000a}
+.squad h3{font-size:28px;margin-top:28px;color:#8a6424}
+.squad img{width:100%;display:block}
+.dots{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.dots i{width:40px;height:40px;border-radius:50%;background:var(--c);border:2px solid #c9a35a;box-shadow:0 5px 10px #0005}
+.squad{padding:22px 30px 26px;overflow:hidden}
+.squad img{width:auto;max-width:100%;height:auto;max-height:400px;margin:14px auto 8px}
+.squad img.groomsmen{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.squad img.bridesmaids{-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+
+/* مقاسات الموبايل */
+.hero{min-height:100vh;min-height:100svh;padding:70px 6vw}
+.card{min-height:min(520px,75svh)}
+h1{font-size:clamp(48px,15vw,76px)}
+.corner{width:min(45vw,220px)}
+.hero .tr,.hero .bl{width:min(30vw,150px)}
+.bism{font-size:clamp(17px,5vw,22px)}
