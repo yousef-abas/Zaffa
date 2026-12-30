@@ -171,6 +171,12 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 #fullprev[hidden]{display:none}
 #fullprev iframe{width:min(100%,480px);height:100%;border:0;background:#fff;box-shadow:0 0 60px #000}
 #fpclose{position:absolute;top:12px;left:12px;z-index:2;margin:0;padding:10px 18px;border:0;border-radius:30px;background:linear-gradient(135deg,#e7cc86,#a9822f);color:#14261f;font:700 .95rem Tajawal,sans-serif;cursor:pointer;box-shadow:0 6px 16px #0006}
+
+.mk-thumbs{align-items:center}
+.mk-ph{position:relative;display:inline-block}
+.mk-ph img{display:block}
+#site #make .mk-ph button{position:absolute;top:-6px;left:-6px;margin:0;width:22px;height:22px;padding:0;border-radius:50%;background:#a3263f;color:#fff;font-size:.7rem;line-height:22px;box-shadow:0 2px 6px #0005}
+.mk-phcount{display:block;width:100%;font-weight:400;color:#5d6b63;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -213,7 +219,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradi
 <label class="mk-field mk-full">الزي المقترح<input id="dr" value="ألوان هادية وشيك"></label>
 </div></fieldset>
 <fieldset class="mk-group"><legend><b>5</b>الصور والأغنية</legend><div class="mk-grid">
-<label class="mk-field">صور العروسين <small>لحد 6 صور</small><input id="ph" type="file" accept="image/*" multiple><div class="mk-thumbs" id="phprev"></div></label>
+<label class="mk-field">صور العروسين <small>لحد 6 صور. اختاروا كذا صورة مرة واحدة، أو ضيفوهم واحدة واحدة</small><input id="ph" type="file" accept="image/*" multiple><div class="mk-thumbs" id="phprev"></div></label>
 <label class="mk-field">الأغنية <small>ملف MP3، ويفضل أقل من 3 ميجا</small><input id="au" type="file" accept="audio/*"><div class="mk-file-name" id="auname"></div></label>
 </div></fieldset>
 <fieldset class="mk-group"><legend><b>6</b>التواصل</legend><div class="mk-grid">
@@ -241,7 +247,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const read=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
 const shrink=async f=>{const i=new Image();i.src=await read(f);await i.decode();const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
-$('ph').onchange=async e=>{photos=await Promise.all([...e.target.files].slice(0,6).map(shrink));const pv=$('phprev');if(pv)pv.innerHTML=photos.map(x=>`<img src="${x}" alt="">`).join('')+(e.target.files.length>6?'<small>اتاخد أول 6 صور بس</small>':'')};
+$('ph').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';
+ const room=6-photos.length;
+ photos=photos.concat(await Promise.all(files.slice(0,Math.max(0,room)).map(shrink)));
+ renderPhotos(files.length>room?'الحد الأقصى 6 صور، فاتاخد أول '+Math.max(0,room)+' بس':'');
+};
+function renderPhotos(note){
+ const pv=$('phprev');if(!pv)return;
+ pv.innerHTML=photos.map((x,i)=>`<span class="mk-ph"><img src="${x}" alt="صورة ${i+1}"><button type="button" data-i="${i}" aria-label="شيل الصورة ${i+1}">✕</button></span>`).join('')+`<small class="mk-phcount">${photos.length} من 6 صور${note?' · '+note:''}${photos.length&&photos.length<6?' · تقدروا تضيفوا صور تانية':''}</small>`;
+ pv.querySelectorAll('button').forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.i,1);renderPhotos('')});
+}
 $('au').onchange=async e=>{const f=e.target.files[0];if($('auname'))$('auname').textContent=f?'🎵 '+f.name:'';if(f&&f.size>3e6&&!confirm('ملف الأغنية حجمه '+(f.size/1e6).toFixed(1)+' ميجا، وده هيخلي الدعوة تفتح ببطء على الموبايل. الأفضل تقصّوها لأقل من 3 ميجا. تكملوا بيها برضه؟')){e.target.value='';song='';return}song=f?await read(f):''};
 function order(){open('https://wa.me/'+SHOP+'?text='+encodeURIComponent('عايز أطلب دعوة فرح'))}
 const collect=()=>({g:$('g').value,b:$('b').value,d:$('d').value,v:$('v').value,m:$('m').value,p:$('p').value,w:$('w').value,dr:$('dr').value,th:THEMES[$('th').value]||'garden',design:$('th').value,photos,song});
