@@ -22,8 +22,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* البوابة */
 #gate{position:fixed;inset:0;z-index:60;overflow:hidden;background:#e9dfcf}
 #gate .reveal{position:absolute;inset:0;display:grid;place-items:center}
-#gate .reveal div{height:100%;aspect-ratio:768/1344;max-width:100vw;background:url(assets/hero.jpg) center/cover;transform:scale(1.25);filter:brightness(1.6) blur(4px);transition:transform 3s 1s cubic-bezier(.3,.6,.2,1),filter 2.4s 1s}
-#gate.open .reveal div{transform:scale(1);filter:none}
+#gate .reveal div{position:relative;height:100%;aspect-ratio:768/1344;max-width:100vw;overflow:hidden}
+#gate .reveal div:before{content:'';position:absolute;inset:0;background:url(assets/hero.jpg) center/cover;transform:scale(1.25);filter:brightness(1.6) blur(4px);transition:transform 3s 1s cubic-bezier(.3,.6,.2,1),filter 2.4s 1s}
+#gate.open .reveal div:before{transform:scale(1);filter:none}
 .envwrap{position:absolute;inset:0;display:flex;justify-content:center}
 .envbox{position:relative;height:100%;aspect-ratio:768/1344;max-width:100vw}
 .half{position:absolute;left:0;right:0;height:50%;background:url(assets/env.jpg) center/100% 200% no-repeat;transition:transform 1.8s 1s cubic-bezier(.7,0,.2,1)}
