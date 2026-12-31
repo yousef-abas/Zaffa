@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a0c16">
+<title>دعوة زفاف · القطيفة الملكية</title>
+<link rel="preload" as="image" href="assets/half-left.jpg"><link rel="preload" as="image" href="assets/half-right.jpg"><link rel="preload" as="image" href="assets/ruby.png">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5a0f1c;--wine2:#7a1626;--deep:#2a060c;--gold:#d8b46a;--gold2:#f6e2a8;--ivory:#fbf6ec;--ink:#3b1a1f}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:#1a0408}
+body{font-family:Amiri,serif;color:var(--ink);background:#1a0408 url(assets/curtain.jpg) center/cover fixed;line-height:1.9;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body:before{content:'';position:fixed;inset:0;background:#1a0408b8;z-index:-1}
+body.locked{overflow:hidden;height:100vh}
+.gold{background:linear-gradient(180deg,#fff4cf 0%,#f0d38a 35%,#c99a45 62%,#f4dc9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 2.3rem 'Aref Ruqaa',serif;color:var(--wine);line-height:1.4}
+.kicker{font:600 .82rem 'Cormorant Garamond',serif;letter-spacing:4px;color:#b08a45;text-transform:uppercase}
+main{position:relative;max-width:480px;margin:0 auto;background:var(--ivory);box-shadow:0 0 0 1px #d8b46a55,0 0 120px #000;overflow:hidden}
+section{position:relative;padding:76px 28px;text-align:center}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 22px;color:var(--gold)}
+.rule:before,.rule:after{content:'';width:70px;height:1px;background:linear-gradient(90deg,transparent,#c99a45)}.rule:after{transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 5px;padding:13px 30px;border:0;border-radius:2px;background:linear-gradient(135deg,#8a1c2e,#5a0f1c);color:#f6e2a8;font:700 1.05rem Amiri,serif;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px #d8b46a,0 0 0 4px var(--ivory),0 0 0 5px #d8b46a88,0 12px 26px #5a0f1c44;letter-spacing:.5px}
+.btn.ghost{background:transparent;color:var(--wine);box-shadow:0 0 0 1px #c99a45}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c99a45;outline-offset:4px}
+
+/* البوابة */
+#gate{position:fixed;inset:0;z-index:60;overflow:hidden;background:#1a0408}
+#gate .stage{position:absolute;inset:0;background:url(assets/hall.jpg) center/cover;transform:scale(1.15);transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
+.leaf{position:absolute;top:0;bottom:0;width:51%;background-size:cover;transition:transform 2.6s cubic-bezier(.7,0,.25,1);z-index:2;box-shadow:0 0 50px #000a}
+.leaf.l{left:0;background-image:url(assets/half-left.jpg);background-position:right center;transform-origin:left top}
+.leaf.r{right:0;background-image:url(assets/half-right.jpg);background-position:left center;transform-origin:right top}
+#gate.open .leaf.l{transform:translateX(-96%) skewY(-3deg) scaleX(.85)}
+#gate.open .leaf.r{transform:translateX(96%) skewY(3deg) scaleX(.85)}
+#gate.open .stage{transform:scale(1)}
+.valance{position:absolute;top:0;left:0;right:0;height:12%;z-index:3;background:url(assets/curtain.jpg) center top/100% auto no-repeat;filter:drop-shadow(0 8px 12px #000a);transition:transform 2.4s .4s}
+#gate.open .valance{transform:translateY(-110%)}
+.pendant{position:absolute;z-index:4;top:0;left:50%;width:min(130px,30vw);transform:translateX(-50%);transform-origin:50% 0;animation:swing 3.6s ease-in-out infinite alternate;cursor:pointer;border:0;background:none;padding:0}
+.pendant img{display:block;width:100%;filter:drop-shadow(0 10px 18px #000c) drop-shadow(0 0 22px #ff3b5a55)}
+.pendant:after{content:'';position:absolute;left:50%;bottom:10%;width:60%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#ff6a8455,transparent 70%);animation:pulse 2.2s ease-in-out infinite}
+@keyframes swing{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
+@keyframes pulse{50%{opacity:.2;transform:translateX(-50%) scale(1.4)}}
+#gate.open .pendant{transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity 1s;transform:translateX(-50%) translateY(-120%);opacity:0;animation:none}
+.gate-txt{position:absolute;z-index:4;left:0;right:0;bottom:9%;text-align:center;padding:0 20px;transition:opacity .8s}
+.gate-txt .who{font:700 clamp(2.4rem,11vw,3.4rem)/1.3 'Aref Ruqaa',serif;text-shadow:0 4px 18px #000}
+.gate-txt .hint{display:inline-block;margin-top:10px;padding:8px 18px;border:1px solid #d8b46a99;border-radius:30px;background:#2a060c99;color:#f6e2a8;font-size:.95rem;backdrop-filter:blur(4px);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+#gate.open .gate-txt{opacity:0}
+#gate.gone{opacity:0;pointer-events:none;transition:opacity 1s}
+.sparkles i{position:absolute;z-index:5;width:4px;height:4px;border-radius:50%;background:#fff6d6;box-shadow:0 0 10px 3px #f6e2a8;opacity:0}
+#gate.open .sparkles i{animation:spark 2.4s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-140px) scale(.4)}}
+
+/* الهيرو */
+.hero{min-height:100vh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:url(assets/hall.jpg) center top/cover;color:#fff}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#2a060c00 25%,#2a060c88 55%,#2a060cf2 82%,#2a060c)}
+.hero .in{position:relative;padding:0 26px 70px}
+.hero .bism{font-size:1.05rem;color:#f6e2a8}
+.hero .lead{color:#f1dfe0;font-size:1.05rem;margin:4px 0 6px}
+.names{font:700 clamp(3rem,15vw,4.2rem)/1.25 'Aref Ruqaa',serif;margin:6px 0}
+.names i{display:block;font:italic 400 .42em 'Cormorant Garamond',serif;color:#d8b46a;margin:-2px 0}
+.when{display:inline-block;margin-top:14px;padding:10px 26px;border-top:1px solid #d8b46a88;border-bottom:1px solid #d8b46a88;color:#fbefd9}
+.when b{display:block;font-size:1.25rem;color:#f6e2a8}
+.scroll{display:block;margin:26px auto 0;width:22px;height:36px;border:1.5px solid #d8b46a;border-radius:12px;position:relative}
+.scroll:after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#d8b46a;animation:sc 1.8s infinite}
+@keyframes sc{to{transform:translateY(12px);opacity:0}}
+
+/* تذكرة */
+.ticket{position:relative;margin:6px auto 0;max-width:360px;display:flex;background:linear-gradient(135deg,#6b1222,#4a0c16);color:#f6e2a8;border-radius:6px;box-shadow:0 0 0 1px #d8b46a,0 18px 40px #4a0c1655}
+.ticket .m{flex:1;padding:20px 18px;text-align:right}
+.ticket .s{width:96px;padding:20px 8px;border-right:2px dashed #d8b46a88;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.ticket:before,.ticket:after{content:'';position:absolute;right:88px;width:18px;height:18px;border-radius:50%;background:var(--ivory)}
+.ticket:before{top:-9px}.ticket:after{bottom:-9px}
+.ticket small{display:block;font:600 .68rem 'Cormorant Garamond';letter-spacing:3px;color:#d8b46a}
+.ticket .t{font:700 1.5rem 'Aref Ruqaa';color:#fff1d0}
+.ticket .row{display:flex;gap:18px;margin-top:8px;font-size:.85rem;color:#f0d6c0}.ticket .row b{display:block;color:#f6e2a8;font-size:1rem}
+.ticket .seat{font:700 1.7rem 'Cormorant Garamond';color:#fff1d0}
+
+/* العد */
+.count{display:flex;justify-content:center;gap:8px;margin:8px 0 22px;direction:rtl}
+.count div{width:74px;padding:14px 0 10px;background:#fff;box-shadow:0 0 0 1px #d8b46a88,0 0 0 4px #fff,0 0 0 5px #d8b46a44;color:#8a6b55;font-size:.85rem}
+.count b{display:block;font:600 2rem 'Cormorant Garamond',serif;color:var(--wine);line-height:1.2}
+
+.wine{background:var(--wine) radial-gradient(120% 60% at 50% 0,#7a1626,#4a0c16);color:#f3e2d8}
+.wine h2{color:#f6e2a8}.wine .sub{color:#e9cfc5}
+.sub{color:#8a6b55;font-size:1.05rem}
+
+/* قسم الرسمة */
+.story{padding:0}
+.story img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.story .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 34px;background:linear-gradient(180deg,transparent,#fbf6ec 75%)}
+.story .cap p{font:italic 1.25rem 'Amiri';color:var(--wine)}
+
+/* البرنامج */
+.plan{list-style:none;max-width:340px;margin:14px auto 0}
+.plan li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff1f;text-align:right}
+.plan li:last-child{border:0}
+.plan .ic{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #d8b46a;color:#f6e2a8;font-size:1.25rem;background:#ffffff0a}
+.plan span{flex:1;font-size:1.12rem;color:#fbefd9}
+.plan time{font:600 1.2rem 'Cormorant Garamond';color:#f6e2a8;direction:ltr}
+
+.venue{font:700 1.6rem 'Aref Ruqaa';color:var(--wine);margin:4px 0}
+.frame{position:relative;margin:18px auto;max-width:360px;padding:8px;background:#fff;box-shadow:0 0 0 1px #d8b46a,0 16px 36px #5a0f1c22}
+.frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.swatches{display:flex;justify-content:center;gap:14px;margin:20px 0 4px}
+.swatches i{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px #d8b46a,0 8px 16px #0002}
+.swatches + .lbl{display:flex;justify-content:center;gap:14px;font-size:.78rem;color:#8a6b55}.lbl span{width:50px}
+
+/* لحظاتنا */
+.zg{position:relative;width:min(300px,78vw);aspect-ratio:4/5;margin:22px auto 0;overflow:hidden;border-radius:160px 160px 4px 4px;box-shadow:0 0 0 1px #d8b46a,0 0 0 7px #fff,0 0 0 8px #d8b46a88,0 24px 50px #5a0f1c33;touch-action:pan-y}
+.zg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s,transform 5s}
+.zg img.on{opacity:1;transform:none}
+.zg-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.zg-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#c99a45;opacity:.35;cursor:pointer}.zg-dots button.on{opacity:1;transform:scale(1.4)}
+
+/* الحضور */
+form{max-width:340px;margin:20px auto 0;display:grid;gap:12px}
+input,select{width:100%;padding:14px 16px;border:0;border-bottom:1.5px solid #d8b46a99;background:#ffffff0f;color:#fff;font:1.08rem Amiri,serif;text-align:center}
+input::placeholder{color:#d9b8b0}
+select option{color:#3b1a1f}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:12px 6px;border:1px solid #d8b46a77;color:#ecd3c8}
+.seg input:checked+span{background:#d8b46a;color:#4a0c16;font-weight:700}
+.wine .btn{background:linear-gradient(135deg,#f6e2a8,#c99a45);color:#4a0c16;box-shadow:0 0 0 1px #f6e2a8,0 12px 26px #0005}
+#status{min-height:1.8em;color:#f6e2a8;margin-top:8px}
+
+footer{padding:70px 26px 100px;text-align:center;background:var(--ivory)}
+footer .names{font-size:2.8rem;color:var(--wine)}
+.note{font-size:.82rem;color:#a08b7c;margin-top:10px}
+#mus{position:fixed;bottom:18px;left:18px;z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid #d8b46a;background:#4a0c16e6;color:#f6e2a8;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 22px #0008}
+#mus.on{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.1s}.rv.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-label="غلاف الدعوة">
+  <div class="stage"></div>
+  <div class="leaf l"></div><div class="leaf r"></div>
+  <button class="pendant" id="openBtn" type="button" aria-label="اضغط على الياقوتة لفتح الدعوة"><img src="assets/ruby.png" alt=""></button>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="gate-txt"><p class="kicker" style="color:#e8c98a">Wedding Invitation</p><h1 class="who gold" id="gateNames">ليلى و آدم</h1><p id="gateDate" style="color:#f1dfe0"></p><span class="hint">اضغط على الياقوتة لفتح الدعوة</span></div>
+</div>
+
+<main inert>
+  <section class="hero">
+    <div class="in">
+      <p class="bism">بسم الله الرحمن الرحيم</p>
+      <p class="lead">بكل الحب نتشرّف بدعوتكم لحضور حفل زفاف</p>
+      <h1 class="names gold" id="names"><span>ليلى</span><i>&amp;</i><span>آدم</span></h1>
+      <p class="when"><b id="dateLong"></b><span id="timeLong"></span></p>
+      <span class="scroll" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <section class="rv">
+    <p class="kicker">Admit Two</p>
+    <h2>تذكرة ليلتكم</h2>
+    <div class="rule">✦</div>
+    <div class="ticket">
+      <div class="m"><small>OPENING NIGHT</small><div class="t" id="tNames">ليلى و آدم</div><div class="row"><div>اليوم<b id="tDay"></b></div><div>الساعة<b id="tTime"></b></div></div></div>
+      <div class="s"><small>SEAT</small><span class="seat">VIP</span><small>ROW 1</small></div>
+    </div>
+  </section>
+
+  <section class="rv" style="padding-top:20px">
+    <h2>فاضل على الفرح</h2>
+    <div class="rule">✦</div>
+    <div class="count" id="count" role="timer" aria-label="الوقت المتبقي"></div>
+    <button class="btn ghost" id="icsBtn" type="button">ضيف الميعاد للتقويم</button>
+  </section>
+
+  <section class="story rv" aria-label="ليلتنا">
+    <img src="assets/couple.jpg" alt="رسمة فنية لعروسين في قاعة أوبرا" loading="lazy">
+    <div class="cap"><p>«ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها»</p></div>
+  </section>
+
+  <section class="wine rv">
+    <p class="kicker" style="color:#e8c98a">The Programme</p>
+    <h2>برنامج الليلة</h2>
+    <div class="rule">✦</div>
+    <ol class="plan" id="plan"></ol>
+  </section>
+
+  <section class="rv">
+    <p class="kicker">The Venue</p>
+    <h2>المكان</h2>
+    <div class="rule">✦</div>
+    <p class="venue" id="venue"></p>
+    <div class="frame"><img src="assets/hall.jpg" alt="" loading="lazy"></div>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">افتح اللوكيشن</a>
+  </section>
+
+  <section class="rv" style="padding-top:20px">
+    <p class="kicker">Dress Code</p>
+    <h2>الزي المقترح</h2>
+    <div class="rule">✦</div>
+    <p class="sub" id="dress">سواريه فخم بدرجات النبيتي والدهبي</p>
+    <div class="swatches" aria-hidden="true"><i style="background:#5a0f1c"></i><i style="background:#d8b46a"></i><i style="background:#fbf6ec"></i><i style="background:#1c1c1c"></i></div>
+    <div class="lbl" aria-hidden="true"><span>نبيتي</span><span>دهبي</span><span>عاجي</span><span>أسود</span></div>
+  </section>
+
+  <section class="wine rv" id="rsvp">
+    <p class="kicker" style="color:#e8c98a">R.S.V.P</p>
+    <h2>هتشرّفونا؟</h2>
+    <div class="rule">✦</div>
+    <p class="sub">يسعدنا تأكيد حضوركم</p>
+    <form id="form" novalidate>
+      <input id="gname" placeholder="الاسم الكريم" aria-label="الاسم" maxlength="60" autocomplete="name">
+      <div class="seg" role="radiogroup" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked><span>هحضر بإذن الله</span></label><label><input type="radio" name="att" value="no"><span>أعتذر عن الحضور</span></label></div>
+      <select id="gcount" aria-label="عدد الحضور"><option value="1">فرد واحد</option><option value="2">2 أفراد</option><option value="3">3 أفراد</option><option value="4">4 أفراد</option><option value="5">5 أفراد</option></select>
+      <button class="btn" type="submit">ابعت الرد على الواتساب</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <footer>
+    <p class="sub">حضوركم يكمّل فرحتنا</p>
+    <p class="names sign" id="sign">ليلى و آدم</p>
+    <p class="note" id="demoNote">دعوة تجريبية: الأسامي والميعاد والمكان أمثلة</p>
+  </footer>
+</main>
+<button id="mus" type="button" hidden aria-label="تشغيل الموسيقى">♫</button>
+<script>
+'use strict';
+const DESIGN_NAME = 'القطيفة الملكية', DEF_G = 'آدم', DEF_B = 'ليلى', DEF_D = '2027-05-21T20:00:00+03:00', DEF_V = 'قاعة الأوبرا الملكية، القاهرة', OPEN_MS = 2700;
+const DEFAULT_PLAN = '8:00 استقبال المعازيم\n9:00 زفة العروسين\n10:00 العشا\n11:00 التورتة والسهرة';
+window.ZG_CLASS = ''; window.ZG_TITLE = 'لحظاتنا';
+
+'use strict';
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const has = !!(Z.g || Z.b || Z.d || Z.v);
+const $ = s => document.querySelector(s);
+const G = String(Z.g || '').trim() || DEF_G, B = String(Z.b || '').trim() || DEF_B;
+const WD = (Z.d && !isNaN(new Date(Z.d))) ? new Date(Z.d) : new Date(DEF_D);
+const VENUE = String(Z.v || '').trim() || DEF_V;
+const PHONE = String(Z.w || '').replace(/\D/g, '') || '201019564616';
+const AR = n => n.toLocaleString('ar-EG', { useGrouping: false });
+document.title = 'دعوة زفاف ' + B + ' و' + G + ' · '+DESIGN_NAME;
+$('#gateNames').textContent = B + ' و ' + G;
+$('#names').children[0].textContent = B; $('#names').children[2].textContent = G;
+$('#sign').textContent = B + ' و ' + G;
+const dLong = WD.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+$('#dateLong').textContent = dLong; $('#gateDate').textContent = dLong;
+$('#timeLong').textContent = 'الساعة ' + WD.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+$('#venue').textContent = VENUE;
+$('#mapBtn').href = /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(VENUE);
+if (Z.dr) $('#dress').textContent = Z.dr;
+if (has) $('#demoNote').hidden = true;
+const plan = (String(Z.p || '').trim() ? String(Z.p) : DEFAULT_PLAN)
+  .split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+$('#plan').replaceChildren(...plan.map(([t, n]) => { const li = document.createElement('li'), a = document.createElement('time'), b = document.createElement('span'); a.textContent = t; b.textContent = n; li.append(a, b); return li; }));
+function tick() {
+  let s = Math.max(0, Math.floor((WD - Date.now()) / 1000));
+  $('#count').innerHTML = [['يوم', 86400], ['ساعة', 3600], ['دقيقة', 60], ['ثانية', 1]].map(([l, u]) => { const x = Math.floor(s / u); s %= u; return `<div><b>${AR(x)}</b>${l}</div>`; }).join('');
+}
+tick(); setInterval(tick, 1000);
+$('#icsBtn').onclick = () => {
+  const f = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), c = t => String(t).replace(/[\r\n]/g, ' ').replace(/[,;\\]/g, m => '\\' + m);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zaffa//design//AR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@zaffa', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(WD), 'DTEND:' + f(new Date(+WD + 4 * 36e5)), 'SUMMARY:' + c('فرح ' + B + ' و' + G), 'LOCATION:' + c(VENUE), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'wedding.ics'; a.click();
+};
+const ph = (Array.isArray(Z.photos) ? Z.photos : []).filter(Boolean).slice(0, 6);
+if (ph.length) {
+  const sec = document.createElement('section'); sec.className = (window.ZG_CLASS || 'light') + ' rv';
+  sec.innerHTML = '<h2>' + (window.ZG_TITLE || 'لحظاتنا') + '</h2><p class="sub">حكايتنا في صور</p><div class="zg" role="img" aria-label="صور العروسين"></div><div class="zg-dots"></div>';
+  const box = sec.querySelector('.zg'), dots = sec.querySelector('.zg-dots'); let n = 0, timer = 0;
+  const go = (i, user) => { n = (i + ph.length) % ph.length; box.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === n)); dots.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === n)); if (user) { clearInterval(timer); timer = setInterval(() => go(n + 1), 3800); } };
+  ph.forEach((src, i) => { const im = new Image(); im.src = src; im.alt = ''; box.append(im); if (ph.length > 1) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'صورة ' + (i + 1)); b.onclick = () => go(i, true); dots.append(b); } });
+  let x0 = null; box.addEventListener('pointerdown', e => x0 = e.clientX); box.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; go(n + (Math.abs(dx) > 30 ? (dx < 0 ? 1 : -1) : 1), true); });
+  go(0); if (ph.length > 1) timer = setInterval(() => go(n + 1), 3800);
+  document.querySelector('.hero').after(sec);
+}
+const att = () => document.querySelector('[name=att]:checked').value;
+document.querySelectorAll('[name=att]').forEach(r => r.onchange = () => $('#gcount').hidden = att() === 'no');
+$('#form').onsubmit = e => {
+  e.preventDefault(); const name = $('#gname').value.trim();
+  if (!name) { $('#status').textContent = 'اكتبوا الاسم الأول'; $('#gname').focus(); return; }
+  const msg = 'أنا ' + name + (att() === 'yes' ? ' وهحضر الفرح بإذن الله، عددنا ' + $('#gcount').value : ' وبعتذر عن الحضور، ألف مبروك');
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  $('#status').textContent = 'كمّلوا الإرسال من الواتساب';
+};
+const audio = Z.song ? Object.assign(new Audio(Z.song), { loop: true }) : null;
+const mus = $('#mus');
+const setMus = on => { if (!audio) return; on ? audio.play().catch(() => {}) : audio.pause(); };
+if (audio) { audio.onplay = () => { mus.classList.add('on'); mus.setAttribute('aria-label', 'إيقاف الموسيقى'); }; audio.onpause = () => { mus.classList.remove('on'); mus.setAttribute('aria-label', 'تشغيل الموسيقى'); }; mus.onclick = () => setMus(audio.paused); }
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .15 });
+$('#openBtn').onclick = () => {
+  const gate = $('#gate'); if (gate.classList.contains('open')) return;
+  scrollTo(0, 0); gate.classList.add('open'); setMus(true); if (audio) mus.hidden = false;
+  setTimeout(() => { document.body.classList.remove('locked'); if (window.onOpened) window.onOpened(); $('main').inert = false; document.querySelectorAll('.rv').forEach(s => seen.observe(s)); gate.classList.add('gone'); }, OPEN_MS);
+  setTimeout(() => gate.hidden = true, OPEN_MS + 900);
+};
+
+/* إضافات القطيفة */
+$('#tNames').textContent = B + ' و ' + G;
+$('#tDay').textContent = WD.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+$('#tTime').textContent = WD.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+const ICONS = [[/استقبال|وصول/, '🥂'], [/زفة|دخول/, '🥁'], [/كتب|قران|عقد/, '💍'], [/عشا|عشاء/, '🍽️'], [/تورت/, '🎂'], [/رقص|سهرة/, '💃'], [/صور/, '📸']];
+document.querySelectorAll('#plan li').forEach(li => { const n = li.querySelector('span').textContent; const ic = document.createElement('i'); ic.className = 'ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = (ICONS.find(([r]) => r.test(n)) || [0, '✦'])[1]; li.prepend(ic); });
+const sp = document.querySelector('.sparkles');
+for (let i = 0; i < 24; i++) { const e = document.createElement('i'); e.style.cssText = `left:${40 + Math.random() * 20}%;top:${6 + Math.random() * 18}%;animation-delay:${Math.random() * .8}s`; sp.append(e); }
+</script>
+</body>
+</html>
