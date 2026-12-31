@@ -169,7 +169,7 @@ $('#openBtn').onclick = () => {
   setTimeout(() => gate.hidden = true, OPEN_MS + 900);
 };
 
-const ph=$('#phase');if(ph){const days=Math.max(0,Math.ceil((WD-Date.now())/864e5));const lit=Math.max(1,7-Math.min(6,Math.floor(days/10)));ph.innerHTML=Array.from({length:7},(_,i)=>`<span class="${i<lit?'f':''}"></span>`).join('');}
+const phaseEl=$('#phase');if(phaseEl){const days=Math.max(0,Math.ceil((WD-Date.now())/864e5));const lit=Math.max(1,7-Math.min(6,Math.floor(days/10)));phaseEl.innerHTML=Array.from({length:7},(_,i)=>`<span class="${i<lit?'f':''}"></span>`).join('');}
 </script>
 </body>
 </html>
