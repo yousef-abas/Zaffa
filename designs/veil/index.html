@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ea">
+<title>دعوة زفاف · الطرحة</title>
+<link rel="preload" as="image" href="assets/aisle.jpg"><link rel="preload" as="image" href="assets/flowers.png">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf8f2;--cream:#f3ece0;--champ:#c8a96a;--champ2:#e9d6a8;--ink:#3e3a35;--muted:#867c70;--blush:#f2e1dc}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--ivory)}
+body{font-family:Amiri,serif;font-size:18px;color:var(--ink);line-height:1.9;background:var(--ivory);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;height:100vh}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+.script{font-family:'Pinyon Script',cursive;color:var(--champ)}
+.champtxt{background:linear-gradient(180deg,#b88f45,#d9bd7d 45%,#9c7533 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;margin:8px 4px;padding:12px 30px;border:0;border-radius:40px;background:linear-gradient(135deg,#e2c98f,#b8914a);color:#fff;font:700 1rem Amiri;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px #b8914a44}
+.btn.ghost{background:transparent;color:#9c7533;box-shadow:inset 0 0 0 1.2px var(--champ)}
+/* البوابة: الطرحة */
+#gate{position:fixed;inset:0;z-index:60;overflow:hidden;background:var(--ivory)}
+#gate .bg{position:absolute;inset:-30px;background:url(assets/aisle.jpg) center/cover;filter:blur(10px) brightness(1.05);transform:scale(1.08);transition:filter 2.6s,transform 3s}
+#gate.open .bg{filter:blur(0) brightness(1);transform:scale(1)}
+.tulle{position:absolute;left:-10%;right:-10%;top:-6%;bottom:-6%;transform-origin:50% 0;transition:transform 2.8s cubic-bezier(.65,0,.2,1),opacity 2.4s .4s;pointer-events:none}
+.t1{background:repeating-linear-gradient(92deg,#ffffffd9 0 14px,#ffffffa6 22px,#ffffffcc 38px,#ffffff99 54px,#ffffffe0 70px);-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent);border-radius:0 0 50% 50%/0 0 9% 9%}
+.t2{background:repeating-linear-gradient(86deg,#fff0 0 30px,#ffffff66 44px,#fff0 60px),radial-gradient(#ffffff55 .8px,transparent 1.2px) 0 0/6px 6px;border-radius:0 0 50% 50%/0 0 12% 12%;transition-delay:.15s}
+.t3{inset:auto -10% -6% -10%;height:16%;top:auto;background:repeating-radial-gradient(circle at 50% 0,transparent 0 9px,#fff 9px 11px,transparent 11px 18px) 0 0/40px 26px repeat-x;-webkit-mask:linear-gradient(transparent,#000);opacity:.8}
+#gate.open .t1{transform:translateY(-102%) scaleX(1.15) rotate(-1deg)}
+#gate.open .t2{transform:translateY(-104%) scaleX(1.2) rotate(1.5deg)}
+#gate.open .t3{transform:translateY(-700%);opacity:0}
+.g-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transition:opacity 1s}
+#gate.open .g-in{opacity:0}
+.g-in .script{font-size:2rem;line-height:1}
+.g-names{font:600 clamp(2.6rem,12vw,3.6rem)/1.35 'El Messiri',serif;margin:8px 0 2px;filter:drop-shadow(0 2px 6px #fff)}
+.g-date{color:#6e6458;font-weight:700;text-shadow:0 0 10px #fff}
+.g-flowers{width:min(240px,56vw);margin-bottom:6px;filter:drop-shadow(0 10px 16px #b8914a33)}
+#openBtn{margin-top:22px;padding:13px 32px;border:1.5px solid var(--champ);border-radius:40px;background:#ffffffd9;color:#8a6a2c;font:700 1.05rem Amiri;cursor:pointer;box-shadow:0 10px 30px #b8914a33;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 8px #e9d6a855,0 10px 30px #b8914a33}}
+#gate.gone{opacity:0;pointer-events:none;transition:opacity 1.2s}
+.petal{position:fixed;top:-30px;z-index:70;width:13px;height:11px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#fff,#f2e1dc);box-shadow:0 1px 2px #0001;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+/* المحتوى */
+main{position:relative;max-width:480px;margin:0 auto;background:var(--ivory);box-shadow:0 0 80px #b8914a1f}
+section{position:relative;padding:64px 28px;text-align:center}
+.hero{min-height:100vh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:url(assets/aisle.jpg) center/cover}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#fbf8f200 18%,#fbf8f2aa 48%,#fbf8f2 70%)}
+.hero .in{position:relative;padding:0 24px 56px}
+.bism{color:#8a6a2c;font-weight:700}
+.lead{color:var(--muted);margin:2px 0}
+.names{font:600 clamp(3rem,14vw,4.1rem)/1.25 'El Messiri',serif;margin:6px 0}
+.names span{display:block}.names i{display:block;font:400 .6em/1 'Pinyon Script';color:var(--champ);-webkit-text-fill-color:var(--champ)}
+.when{display:inline-block;margin-top:10px;padding:8px 26px;border-top:1px solid var(--champ2);border-bottom:1px solid var(--champ2)}.when b{display:block;color:#8a6a2c;font-size:1.15rem}
+.cascade{display:block;width:min(260px,70%);margin:-40px auto 0;filter:drop-shadow(0 8px 12px #b8914a26)}
+.cascade.flip{transform:scaleX(-1);margin:0 auto -30px}
+h2{font:600 2rem/1.5 'El Messiri',serif;color:#6e5528}
+.eyebrow{font:400 1.7rem/1 'Pinyon Script';color:var(--champ)}
+.sub{color:var(--muted)}
+.blush{background:linear-gradient(180deg,var(--ivory),var(--blush) 30%,var(--blush) 70%,var(--ivory))}
+/* عدّاد حلقات */
+.count{display:flex;justify-content:center;gap:12px;margin:20px 0 16px;direction:rtl}
+.count div{width:70px;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;background:#fff;box-shadow:0 0 0 1px var(--champ2),0 0 0 6px #fff,0 0 0 7px #e9d6a866,0 10px 20px #b8914a1f;color:var(--muted);font-size:.72rem}
+.count b{font:600 1.6rem/1 'El Messiri';color:#8a6a2c}
+/* البورتريه */
+.arch{width:min(290px,76vw);aspect-ratio:3/4;margin:16px auto 0;overflow:hidden;border-radius:999px 999px 10px 10px;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--champ2),0 20px 44px #b8914a2e}
+.arch img{width:100%;height:100%;object-fit:cover}
+.verse{margin-top:20px;font-size:1.12rem;color:#6e5528}
+/* البرنامج: ممر */
+.plan{list-style:none;max-width:320px;margin:18px auto 0;position:relative}
+.plan:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 30px #e9d6a855}
+.plan li{position:relative;display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:12px;padding:12px 0}
+.plan li:before{content:'❀';grid-column:2;grid-row:1;width:34px;height:34px;display:grid;place-items:center;color:#c8a96a;font-size:1.1rem;z-index:1}
+.plan time{grid-column:3;grid-row:1;text-align:left;font:600 1.15rem 'El Messiri';color:#8a6a2c;direction:ltr}
+.plan span{grid-column:1;grid-row:1;text-align:right}
+.plan li:nth-child(even) time{grid-column:1;text-align:right}.plan li:nth-child(even) span{grid-column:3;text-align:left}
+/* المكان */
+.venue{font:600 1.4rem 'El Messiri';color:#6e5528}
+.frame{margin:16px auto;max-width:340px;padding:8px;background:#fff;box-shadow:0 0 0 1px var(--champ2),0 16px 34px #b8914a26}
+.frame img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:center 35%}
+.swatches{display:flex;justify-content:center;gap:12px;margin:14px 0 4px}.swatches i{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--champ2)}
+.lbl{display:flex;justify-content:center;gap:12px;font-size:.75rem;color:var(--muted)}.lbl span{width:44px}
+/* لحظاتنا */
+.zg{position:relative;width:min(290px,76vw);aspect-ratio:4/5;margin:18px auto 0;overflow:hidden;border-radius:999px 999px 10px 10px;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--champ2),0 20px 44px #b8914a2e;touch-action:pan-y}
+.zg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.zg img.on{opacity:1}
+.zg-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}.zg-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--champ);opacity:.35;cursor:pointer}.zg-dots button.on{opacity:1}
+/* forms */
+form{max-width:330px;margin:16px auto 0;display:grid;gap:10px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #e6d8bd;border-radius:30px;background:#fff;color:var(--ink);font:1.02rem Amiri;text-align:center}
+textarea{border-radius:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:10px 6px;border-radius:30px;border:1px solid #e6d8bd;color:var(--muted);background:#fff}
+.seg input:checked+span{background:linear-gradient(135deg,#e2c98f,#b8914a);color:#fff;border-color:transparent}
+#status,#wstatus{min-height:1.6em;color:#8a6a2c;margin-top:6px}
+.rings{width:min(150px,40vw);margin:0 auto 6px;display:block}
+footer{text-align:center;padding:40px 28px 90px}
+footer .names{font-size:2.6rem}
+.note{font-size:.8rem;color:var(--muted)}
+#mus{position:fixed;bottom:18px;left:18px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--champ);background:#fff;color:#8a6a2c;cursor:pointer;box-shadow:0 8px 20px #b8914a33}
+#mus.on{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s,transform 1.1s}.rv.show{opacity:1;transform:none}
+@media(min-width:760px){body{background:var(--ivory) url(assets/aisle.jpg) center/cover fixed}body:before{content:'';position:fixed;inset:0;background:#fbf8f2c4;z-index:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-label="غلاف الدعوة">
+  <div class="bg"></div>
+  <div class="tulle t1"></div><div class="tulle t2"></div><div class="tulle t3"></div>
+  <div class="g-in">
+    <img class="g-flowers" src="assets/flowers.png" alt="">
+    <p class="script">Save the date</p>
+    <h1 class="g-names champtxt" id="gateNames">سلمى و كريم</h1>
+    <p class="g-date" id="gateDate"></p>
+    <button id="openBtn" type="button">ارفعوا الطرحة ✦</button>
+  </div>
+</div>
+
+<main inert>
+  <section class="hero">
+    <div class="in">
+      <p class="bism">بسم الله الرحمن الرحيم</p>
+      <p class="lead">بكل الحب والفرحة، نتشرّف بدعوتكم لحضور حفل زفاف</p>
+      <h1 class="names champtxt" id="names"><span>سلمى</span><i>&amp;</i><span>كريم</span></h1>
+      <p class="when"><b id="dateLong"></b><span id="timeLong"></span></p>
+    </div>
+  </section>
+  <img class="cascade" src="assets/flowers.png" alt="">
+
+  <section class="rv">
+    <p class="eyebrow">Counting down</p>
+    <h2>فاضل على ليلة العمر</h2>
+    <div class="count" id="count" role="timer" aria-label="الوقت المتبقي"></div>
+    <button class="btn ghost" id="icsBtn" type="button">ضيفوا الميعاد للتقويم</button>
+  </section>
+
+  <section class="blush rv">
+    <p class="eyebrow">Forever begins</p>
+    <h2>ومن هنا تبدأ الحكاية</h2>
+    <div class="arch"><img src="assets/couple.jpg" alt="رسمة فنية للعريس وهو بيرفع طرحة العروسة تحت قوس ورد" loading="lazy"></div>
+    <p class="verse">«وجعل بينكم مودة ورحمة»</p>
+  </section>
+
+  <section class="rv">
+    <p class="eyebrow">The celebration</p>
+    <h2>برنامج الليلة</h2>
+    <ol class="plan" id="plan"></ol>
+  </section>
+
+  <img class="cascade flip" src="assets/flowers.png" alt="">
+  <section class="rv">
+    <p class="eyebrow">The venue</p>
+    <h2>مكان الفرح</h2>
+    <p class="venue" id="venue"></p>
+    <div class="frame"><img src="assets/aisle.jpg" alt="" loading="lazy"></div>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">افتحوا اللوكيشن</a>
+  </section>
+
+  <section class="blush rv">
+    <p class="eyebrow">Dress code</p>
+    <h2>ألوان الإطلالة</h2>
+    <p id="dress">ألوان فاتحة وهادية: شامبين وبيج وروز</p>
+    <div class="swatches" aria-hidden="true"><i style="background:#e9d6a8"></i><i style="background:#efe5d6"></i><i style="background:#f2d6cf"></i><i style="background:#c8b8a6"></i></div>
+    <div class="lbl" aria-hidden="true"><span>شامبين</span><span>بيج</span><span>روز</span><span>موكا</span></div>
+  </section>
+
+  <section class="rv" id="rsvp">
+    <img class="rings" src="assets/rings.png" alt="">
+    <p class="eyebrow">Will you join us</p>
+    <h2>هتشرّفونا؟</h2>
+    <form id="form" novalidate>
+      <input id="gname" placeholder="اسمكم" aria-label="الاسم" maxlength="60" autocomplete="name">
+      <div class="seg" role="radiogroup" aria-label="الحضور"><label><input type="radio" name="att" value="yes" checked><span>هنحضر بإذن الله</span></label><label><input type="radio" name="att" value="no"><span>للأسف مش هنقدر</span></label></div>
+      <select id="gcount" aria-label="عدد الحضور"><option value="1">فرد واحد</option><option value="2">2 أفراد</option><option value="3">3 أفراد</option><option value="4">4 أفراد</option><option value="5">5 أفراد</option></select>
+      <button class="btn" type="submit">ابعتوا الرد على الواتساب</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="blush rv">
+    <p class="eyebrow">Blessings</p>
+    <h2>دعوة حلوة للعروسين</h2>
+    <p class="sub">«بارك الله لكما، وبارك عليكما، وجمع بينكما في خير»</p>
+    <form id="wform" novalidate><textarea id="wish" rows="3" maxlength="300" placeholder="اكتبوا دعوتكم…" aria-label="الدعوة"></textarea><button class="btn ghost" type="submit">ابعتوا الدعوة</button></form>
+    <p id="wstatus" role="status"></p>
+  </section>
+
+  <footer>
+    <img class="cascade" style="margin:0 auto 6px" src="assets/flowers.png" alt="">
+    <p class="sub">حضوركم يكمّل فرحتنا</p>
+    <p class="names champtxt sign" id="sign">سلمى و كريم</p>
+    <p class="note" id="demoNote">دعوة تجريبية: الأسامي والميعاد والمكان أمثلة</p>
+  </footer>
+</main>
+<button id="mus" type="button" hidden aria-label="تشغيل الموسيقى">♫</button>
+<script>
+'use strict';
+const DESIGN_NAME = 'الطرحة', DEF_G = 'كريم', DEF_B = 'سلمى', DEF_D = '2027-06-18T20:00:00+03:00', DEF_V = 'قاعة الماسة، التجمع الخامس', OPEN_MS = 2900;
+const DEFAULT_PLAN = '8:00 استقبال المعازيم\n8:45 كتب الكتاب\n9:30 زفة العروسين\n10:30 العشا\n11:30 التورتة والسهرة';
+window.ZG_CLASS = ''; window.ZG_TITLE = 'لحظاتنا';
+
+'use strict';
+const Z = (() => { try { return window.ZAFFA || (window.parent !== window && window.parent.ZAFFA_PREVIEW) || (window.opener && window.opener.ZAFFA_PREVIEW) || {}; } catch (e) { return window.ZAFFA || {}; } })();
+const has = !!(Z.g || Z.b || Z.d || Z.v);
+const $ = s => document.querySelector(s);
+const G = String(Z.g || '').trim() || DEF_G, B = String(Z.b || '').trim() || DEF_B;
+const WD = (Z.d && !isNaN(new Date(Z.d))) ? new Date(Z.d) : new Date(DEF_D);
+const VENUE = String(Z.v || '').trim() || DEF_V;
+const PHONE = String(Z.w || '').replace(/\D/g, '') || '201019564616';
+const AR = n => n.toLocaleString('ar-EG', { useGrouping: false });
+document.title = 'دعوة زفاف ' + B + ' و' + G + ' · '+DESIGN_NAME;
+$('#gateNames').textContent = B + ' و ' + G;
+$('#names').children[0].textContent = B; $('#names').children[2].textContent = G;
+$('#sign').textContent = B + ' و ' + G;
+const dLong = WD.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+$('#dateLong').textContent = dLong; $('#gateDate').textContent = dLong;
+$('#timeLong').textContent = 'الساعة ' + WD.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+$('#venue').textContent = VENUE;
+$('#mapBtn').href = /^https:\/\//.test(Z.m || '') ? Z.m : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(VENUE);
+if (Z.dr) $('#dress').textContent = Z.dr;
+if (has) $('#demoNote').hidden = true;
+const plan = (String(Z.p || '').trim() ? String(Z.p) : DEFAULT_PLAN)
+  .split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\S+)\s+(.+)$/); return m ? [m[1], m[2]] : ['', l]; });
+$('#plan').replaceChildren(...plan.map(([t, n]) => { const li = document.createElement('li'), a = document.createElement('time'), b = document.createElement('span'); a.textContent = t; b.textContent = n; li.append(a, b); return li; }));
+function tick() {
+  let s = Math.max(0, Math.floor((WD - Date.now()) / 1000));
+  $('#count').innerHTML = [['يوم', 86400], ['ساعة', 3600], ['دقيقة', 60], ['ثانية', 1]].map(([l, u]) => { const x = Math.floor(s / u); s %= u; return `<div><b>${AR(x)}</b>${l}</div>`; }).join('');
+}
+tick(); setInterval(tick, 1000);
+$('#icsBtn').onclick = () => {
+  const f = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), c = t => String(t).replace(/[\r\n]/g, ' ').replace(/[,;\\]/g, m => '\\' + m);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zaffa//design//AR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@zaffa', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(WD), 'DTEND:' + f(new Date(+WD + 4 * 36e5)), 'SUMMARY:' + c('فرح ' + B + ' و' + G), 'LOCATION:' + c(VENUE), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'wedding.ics'; a.click();
+};
+const ph = (Array.isArray(Z.photos) ? Z.photos : []).filter(Boolean).slice(0, 6);
+if (ph.length) {
+  const sec = document.createElement('section'); sec.className = (window.ZG_CLASS || 'light') + ' rv';
+  sec.innerHTML = '<h2>' + (window.ZG_TITLE || 'لحظاتنا') + '</h2><p class="sub">حكايتنا في صور</p><div class="zg" role="img" aria-label="صور العروسين"></div><div class="zg-dots"></div>';
+  const box = sec.querySelector('.zg'), dots = sec.querySelector('.zg-dots'); let n = 0, timer = 0;
+  const go = (i, user) => { n = (i + ph.length) % ph.length; box.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === n)); dots.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === n)); if (user) { clearInterval(timer); timer = setInterval(() => go(n + 1), 3800); } };
+  ph.forEach((src, i) => { const im = new Image(); im.src = src; im.alt = ''; box.append(im); if (ph.length > 1) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'صورة ' + (i + 1)); b.onclick = () => go(i, true); dots.append(b); } });
+  let x0 = null; box.addEventListener('pointerdown', e => x0 = e.clientX); box.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; go(n + (Math.abs(dx) > 30 ? (dx < 0 ? 1 : -1) : 1), true); });
+  go(0); if (ph.length > 1) timer = setInterval(() => go(n + 1), 3800);
+  document.querySelector('.hero').after(sec);
+}
+const att = () => document.querySelector('[name=att]:checked').value;
+document.querySelectorAll('[name=att]').forEach(r => r.onchange = () => $('#gcount').hidden = att() === 'no');
+$('#form').onsubmit = e => {
+  e.preventDefault(); const name = $('#gname').value.trim();
+  if (!name) { $('#status').textContent = 'اكتبوا الاسم الأول'; $('#gname').focus(); return; }
+  const msg = 'أنا ' + name + (att() === 'yes' ? ' وهحضر الفرح بإذن الله، عددنا ' + $('#gcount').value : ' وبعتذر عن الحضور، ألف مبروك');
+  window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  $('#status').textContent = 'كمّلوا الإرسال من الواتساب';
+};
+const audio = Z.song ? Object.assign(new Audio(Z.song), { loop: true }) : null;
+const mus = $('#mus');
+const setMus = on => { if (!audio) return; on ? audio.play().catch(() => {}) : audio.pause(); };
+if (audio) { audio.onplay = () => { mus.classList.add('on'); mus.setAttribute('aria-label', 'إيقاف الموسيقى'); }; audio.onpause = () => { mus.classList.remove('on'); mus.setAttribute('aria-label', 'تشغيل الموسيقى'); }; mus.onclick = () => setMus(audio.paused); }
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('show')), { threshold: .15 });
+$('#openBtn').onclick = () => {
+  const gate = $('#gate'); if (gate.classList.contains('open')) return;
+  scrollTo(0, 0); gate.classList.add('open'); setMus(true); if (audio) mus.hidden = false;
+  setTimeout(() => { document.body.classList.remove('locked'); if (window.onOpened) window.onOpened(); $('main').inert = false; document.querySelectorAll('.rv').forEach(s => seen.observe(s)); gate.classList.add('gone'); }, OPEN_MS);
+  setTimeout(() => gate.hidden = true, OPEN_MS + 900);
+};
+
+/* الطرحة */
+function petals(n) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}vw;--dx:${(Math.random() - .5) * 180}px;animation-duration:${5 + Math.random() * 4}s;animation-delay:${.6 + Math.random() * 1.6}s`; document.body.append(p); setTimeout(() => p.remove(), 11000); } }
+$('#openBtn').addEventListener('click', () => petals(40));
+$('#wform').onsubmit = e => { e.preventDefault(); const w = $('#wish').value.trim(); if (!w) { $('#wstatus').textContent = 'اكتبوا دعوتكم الأول'; return; } window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent('دعوة لـ ' + B + ' و' + G + ':\n' + w), '_blank', 'noopener'); $('#wstatus').textContent = 'كمّلوا الإرسال من الواتساب'; petals(14); };
+</script>
+</body>
+</html>
