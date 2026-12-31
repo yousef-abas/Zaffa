@@ -99,11 +99,11 @@ h2{font:700 2.2rem/1.45 'Aref Ruqaa';color:var(--gold2)}
 .staff{position:relative;height:250px;direction:ltr;min-width:100%}
 .staff .lines{position:absolute;left:0;right:0;top:60px;height:96px;background:repeating-linear-gradient(180deg,#d9b46a 0 1.5px,transparent 1.5px 24px);opacity:.75}
 .staff .clef{position:absolute;left:4px;top:30px;height:150px}
-.staff button{position:absolute;width:110px;margin-left:-55px;border:0;background:none;color:var(--ivory);cursor:pointer;text-align:center;scroll-snap-align:center;font-family:Tajawal}
-.staff button .hd{display:block;position:relative;margin:0 auto;width:26px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c9,#d9b46a 55%,#8a5e1c);transform:rotate(-20deg);box-shadow:0 0 14px #f0cd7e88;transition:transform .3s}
+.staff button{position:absolute;top:0!important;height:250px;width:110px;margin-left:-55px;border:0;background:none;color:var(--ivory);cursor:pointer;text-align:center;scroll-snap-align:center;font-family:Tajawal}
+.staff button .hd{display:block;position:absolute;left:42px;top:var(--y);width:26px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c9,#d9b46a 55%,#8a5e1c);transform:rotate(-20deg);box-shadow:0 0 14px #f0cd7e88;transition:transform .3s}
 .staff button .hd:after{content:'';position:absolute;right:1px;bottom:12px;width:2.5px;height:56px;background:#d9b46a;transform:rotate(20deg);transform-origin:bottom}
 .staff button.ring .hd{transform:rotate(-20deg) scale(1.35)}
-.staff button time{display:block;font:700 1.1rem Tajawal;color:var(--gold2);margin-top:6px}
+.staff button .lb{position:absolute;left:0;right:0;top:176px}.staff button time{display:block;font:700 1.1rem Tajawal;color:var(--gold2);margin-top:6px}
 .staff button span{display:block;font-size:.92rem;line-height:1.4;direction:rtl}
 .tapnote{font-size:.82rem;color:var(--muted)}
 #plan{display:none}
@@ -333,8 +333,8 @@ $('#openBtn').onclick = () => {
   const step = 130; staff.style.width = (90 + items.length * step) + 'px';
   items.forEach((li, k) => {
     const t = li.querySelector('time'), sp = li.querySelector('span'); const tone = tones[k % tones.length];
-    const b = document.createElement('button'); b.type = 'button'; b.style.left = (110 + k * step) + 'px'; b.style.top = (ys[tone] - 10) + 'px';
-    b.innerHTML = '<i class="hd" aria-hidden="true"></i><time></time><span></span>';
+    const b = document.createElement('button'); b.type = 'button'; b.style.left = (110 + k * step) + 'px'; b.style.setProperty('--y', (ys[tone] - 10) + 'px');
+    b.innerHTML = '<i class="hd" aria-hidden="true"></i><div class="lb"><time></time><span></span></div>';
     b.querySelector('time').textContent = t ? t.textContent : ''; b.querySelector('span').textContent = sp ? sp.textContent : li.textContent;
     b.setAttribute('aria-label', (t ? t.textContent + ' ' : '') + (sp ? sp.textContent : ''));
     b.onclick = () => { const c = ac(); if (c) pling(N[tone], c.currentTime + .01, .6); b.classList.add('ring'); setTimeout(() => b.classList.remove('ring'), 300); };
