@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4a0c16">
 <title>دعوة زفاف · القطيفة الملكية</title>
 <link rel="preload" as="image" href="assets/half-left.jpg"><link rel="preload" as="image" href="assets/half-right.jpg"><link rel="preload" as="image" href="assets/ruby.png">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#5a0f1c;--wine2:#7a1626;--deep:#2a060c;--gold:#d8b46a;--gold2:#f6e2a8;--ivory:#fbf6ec;--ink:#3b1a1f}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
@@ -16,7 +16,7 @@ body:before{content:'';position:fixed;inset:0;background:#1a0408b8;z-index:-1}
 body.locked{overflow:hidden;height:100vh}
 .gold{background:linear-gradient(180deg,#fff4cf 0%,#f0d38a 35%,#c99a45 62%,#f4dc9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font:700 2.3rem 'Aref Ruqaa',serif;color:var(--wine);line-height:1.4}
-.kicker{font:600 .82rem 'Cormorant Garamond',serif;letter-spacing:4px;color:#b08a45;text-transform:uppercase}
+.kicker{font:600 .85rem 'Cormorant Garamond',serif;letter-spacing:4px;color:#8f6a2c;text-transform:uppercase}
 main{position:relative;max-width:480px;margin:0 auto;background:var(--ivory);box-shadow:0 0 0 1px #d8b46a55,0 0 120px #000;overflow:hidden}
 section{position:relative;padding:76px 28px;text-align:center}
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 22px;color:var(--gold)}
@@ -42,9 +42,15 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 @keyframes swing{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
 @keyframes pulse{50%{opacity:.2;transform:translateX(-50%) scale(1.4)}}
 #gate.open .pendant{transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity 1s;transform:translateX(-50%) translateY(-120%);opacity:0;animation:none}
-.gate-txt{position:absolute;z-index:4;left:0;right:0;bottom:9%;text-align:center;padding:0 20px;transition:opacity .8s}
-.gate-txt .who{font:700 clamp(2.4rem,11vw,3.4rem)/1.3 'Aref Ruqaa',serif;text-shadow:0 4px 18px #000}
-.gate-txt .hint{display:inline-block;margin-top:10px;padding:8px 18px;border:1px solid #d8b46a99;border-radius:30px;background:#2a060c99;color:#f6e2a8;font-size:.95rem;backdrop-filter:blur(4px);animation:breathe 2.4s ease-in-out infinite}
+.gate-scrim{position:absolute;inset:auto 0 0;height:62%;z-index:3;background:linear-gradient(180deg,transparent,#1a0408cc 38%,#1a0408f2 70%);pointer-events:none;transition:opacity .8s}
+#gate.open .gate-scrim{opacity:0}
+.gate-txt{position:absolute;z-index:4;left:50%;bottom:7%;transform:translateX(-50%);width:min(380px,90vw);text-align:center;padding:26px 18px 22px;transition:opacity .8s;
+ background:radial-gradient(120% 100% at 50% 50%,#2a060cf0,#2a060cd9 60%,#2a060c99);border:1px solid #d8b46a;box-shadow:0 0 0 5px #2a060c99,0 0 0 6px #d8b46a66,0 20px 50px #000c}
+.gate-txt:before,.gate-txt:after{content:'❦';position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:0 10px;background:#2a060c;color:#d8b46a;font-size:1.3rem;line-height:1.3}
+.gate-txt:after{content:'✦';top:auto;bottom:-13px;font-size:1rem}
+.gate-txt p{color:#f6ead6!important;text-shadow:0 1px 6px #000}
+.gate-txt .who{font:700 clamp(2.2rem,10vw,3rem)/2.3 'Noto Nastaliq Urdu','Aref Ruqaa',serif;margin:-6px 0 -2px;filter:drop-shadow(0 2px 0 #5a2a08) drop-shadow(0 6px 14px #000)}
+.gate-txt .hint{display:inline-block;margin-top:12px;padding:9px 20px;border:1px solid #d8b46a;border-radius:30px;background:linear-gradient(135deg,#f6e2a8,#c99a45);color:#3a0810;font-weight:700;font-size:.95rem;backdrop-filter:blur(4px);animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.55}}
 #gate.open .gate-txt{opacity:0}
 #gate.gone{opacity:0;pointer-events:none;transition:opacity 1s}
@@ -56,11 +62,12 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .hero{min-height:min(118vh,980px);padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:url(assets/hall.jpg) center top/cover;color:#fff}
 .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#2a060c00 0%,#2a060c33 30%,#2a060cd9 52%,#2a060c 66%)}
 .hero .in{position:relative;padding:0 26px 64px;text-shadow:0 2px 14px #000c}
-.hero .bism{font-size:1.05rem;color:#f6e2a8}
-.hero .lead{color:#f1dfe0;font-size:1.05rem;margin:4px 0 6px}
-.names{font:700 clamp(3rem,15vw,4.2rem)/1.25 'Aref Ruqaa',serif;margin:6px 0}
-.names i{display:block;font:italic 400 .42em 'Cormorant Garamond',serif;color:#d8b46a;margin:-2px 0}
-.when{display:inline-block;margin-top:14px;padding:10px 26px;border-top:1px solid #d8b46a88;border-bottom:1px solid #d8b46a88;color:#fbefd9}
+.hero .bism{font-size:1.1rem;color:#fff1d0}
+.hero .lead{color:#fff;font-size:1.1rem;margin:4px 0 6px}
+.names{font:700 clamp(2.7rem,13vw,3.8rem)/2.2 'Noto Nastaliq Urdu','Aref Ruqaa',serif;margin:0;filter:drop-shadow(0 2px 0 #5a2a08) drop-shadow(0 8px 18px #000)}
+.names span{display:block}
+.names i{display:block;font:italic 500 .45em/1 'Cormorant Garamond',serif;color:#e8c98a;margin:-14px 0 -6px}
+.when{display:inline-block;margin-top:8px;padding:10px 26px;border-top:1px solid #d8b46a;border-bottom:1px solid #d8b46a;color:#fff;background:#2a060c99}
 .when b{display:block;font-size:1.25rem;color:#f6e2a8}
 .scroll{display:block;margin:26px auto 0;width:22px;height:36px;border:1.5px solid #d8b46a;border-radius:12px;position:relative}
 .scroll:after{content:'';position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#d8b46a;animation:sc 1.8s infinite}
@@ -73,18 +80,18 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .ticket:before,.ticket:after{content:'';position:absolute;left:87px;width:18px;height:18px;border-radius:50%;background:var(--ivory)}
 .ticket:before{top:-9px}.ticket:after{bottom:-9px}
 .ticket small{display:block;font:600 .68rem 'Cormorant Garamond';letter-spacing:3px;color:#d8b46a}
-.ticket .t{font:700 1.5rem 'Aref Ruqaa';color:#fff1d0}
+.ticket .t{font:700 1.35rem/2.2 'Noto Nastaliq Urdu','Aref Ruqaa',serif;color:#fff1d0}
 .ticket .row{display:flex;gap:18px;margin-top:8px;font-size:.85rem;color:#f0d6c0}.ticket .row b{display:block;color:#f6e2a8;font-size:1rem}
 .ticket .seat{font:700 1.7rem 'Cormorant Garamond';color:#fff1d0}
 
 /* العد */
 .count{display:flex;justify-content:center;gap:8px;margin:8px 0 22px;direction:rtl}
-.count div{width:74px;padding:14px 0 10px;background:#fff;box-shadow:0 0 0 1px #d8b46a88,0 0 0 4px #fff,0 0 0 5px #d8b46a44;color:#8a6b55;font-size:.85rem}
+.count div{width:74px;padding:14px 0 10px;background:#fff;box-shadow:0 0 0 1px #d8b46a88,0 0 0 4px #fff,0 0 0 5px #d8b46a44;color:#5e4636;font-size:.85rem}
 .count b{display:block;font:600 2rem 'Cormorant Garamond',serif;color:var(--wine);line-height:1.2}
 
 .wine{background:var(--wine) radial-gradient(120% 60% at 50% 0,#7a1626,#4a0c16);color:#f3e2d8}
-.wine h2{color:#f6e2a8}.wine .sub{color:#e9cfc5}
-.sub{color:#8a6b55;font-size:1.05rem}
+.wine h2{color:#f6e2a8}.wine .sub{color:#fbe9e2}
+.sub{color:#5e4636;font-size:1.08rem}
 
 /* قسم الرسمة */
 .story{padding:0}
@@ -105,7 +112,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
 .swatches{display:flex;justify-content:center;gap:14px;margin:20px 0 4px}
 .swatches i{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px #d8b46a,0 8px 16px #0002}
-.swatches + .lbl{display:flex;justify-content:center;gap:14px;font-size:.78rem;color:#8a6b55}.lbl span{width:50px}
+.swatches + .lbl{display:flex;justify-content:center;gap:14px;font-size:.8rem;color:#5e4636}.lbl span{width:50px}
 
 /* لحظاتنا */
 .zg{position:relative;width:min(300px,78vw);aspect-ratio:4/5;margin:22px auto 0;overflow:hidden;border-radius:160px 160px 4px 4px;box-shadow:0 0 0 1px #d8b46a,0 0 0 7px #fff,0 0 0 8px #d8b46a88,0 24px 50px #5a0f1c33;touch-action:pan-y}
@@ -117,18 +124,18 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 /* الحضور */
 form{max-width:340px;margin:20px auto 0;display:grid;gap:12px}
 input,select{width:100%;padding:14px 16px;border:0;border-bottom:1.5px solid #d8b46a99;background:#ffffff0f;color:#fff;font:1.08rem Amiri,serif;text-align:center}
-input::placeholder{color:#d9b8b0}
+input::placeholder{color:#f0d9d2}
 select option{color:#3b1a1f}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:block;padding:12px 6px;border:1px solid #d8b46a77;color:#ecd3c8}
+.seg span{display:block;padding:12px 6px;border:1px solid #d8b46a99;color:#fff}
 .seg input:checked+span{background:#d8b46a;color:#4a0c16;font-weight:700}
 .wine .btn{background:linear-gradient(135deg,#f6e2a8,#c99a45);color:#4a0c16;box-shadow:0 0 0 1px #f6e2a8,0 12px 26px #0005}
 #status{min-height:1.8em;color:#f6e2a8;margin-top:8px}
 
 footer{padding:70px 26px 100px;text-align:center;background:var(--ivory)}
-footer .names{font-size:2.8rem;color:var(--wine)}
-.note{font-size:.82rem;color:#a08b7c;margin-top:10px}
+footer .names{font:700 2.4rem/2.3 'Noto Nastaliq Urdu','Aref Ruqaa',serif;color:var(--wine);filter:none}
+.note{font-size:.82rem;color:#7a6556;margin-top:10px}
 #mus{position:fixed;bottom:18px;left:18px;z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid #d8b46a;background:#4a0c16e6;color:#f6e2a8;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 22px #0008}
 #mus.on{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s,transform 1.1s}.rv.show{opacity:1;transform:none}
@@ -140,8 +147,8 @@ footer .names{font-size:2.8rem;color:var(--wine)}
   <div class="stage"></div>
   <div class="leaf l"></div><div class="leaf r"></div>
   <button class="pendant" id="openBtn" type="button" aria-label="اضغط على الياقوتة لفتح الدعوة"><img src="assets/ruby.png" alt=""></button>
-  <div class="sparkles" aria-hidden="true"></div>
-  <div class="gate-txt"><p class="kicker" style="color:#e8c98a">Wedding Invitation</p><h1 class="who gold" id="gateNames">ليلى و آدم</h1><p id="gateDate" style="color:#f1dfe0"></p><span class="hint">اضغط على الياقوتة لفتح الدعوة</span></div>
+  <div class="sparkles" aria-hidden="true"></div><div class="gate-scrim" aria-hidden="true"></div>
+  <div class="gate-txt"><p class="kicker" style="color:#e8c98a;letter-spacing:5px">✦ Wedding Invitation ✦</p><h1 class="who gold" id="gateNames">ليلى و آدم</h1><p id="gateDate" style="color:#f1dfe0"></p><span class="hint">اضغط على الياقوتة لفتح الدعوة</span></div>
 </div>
 
 <main inert>
