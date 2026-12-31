@@ -53,9 +53,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 @keyframes spark{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-140px) scale(.4)}}
 
 /* الهيرو */
-.hero{min-height:100vh;padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:url(assets/hall.jpg) center top/cover;color:#fff}
-.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#2a060c00 25%,#2a060c88 55%,#2a060cf2 82%,#2a060c)}
-.hero .in{position:relative;padding:0 26px 70px}
+.hero{min-height:min(118vh,980px);padding:0;display:flex;flex-direction:column;justify-content:flex-end;background:url(assets/hall.jpg) center top/cover;color:#fff}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#2a060c00 0%,#2a060c33 30%,#2a060cd9 52%,#2a060c 66%)}
+.hero .in{position:relative;padding:0 26px 64px;text-shadow:0 2px 14px #000c}
 .hero .bism{font-size:1.05rem;color:#f6e2a8}
 .hero .lead{color:#f1dfe0;font-size:1.05rem;margin:4px 0 6px}
 .names{font:700 clamp(3rem,15vw,4.2rem)/1.25 'Aref Ruqaa',serif;margin:6px 0}
@@ -70,7 +70,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .ticket{position:relative;margin:6px auto 0;max-width:360px;display:flex;background:linear-gradient(135deg,#6b1222,#4a0c16);color:#f6e2a8;border-radius:6px;box-shadow:0 0 0 1px #d8b46a,0 18px 40px #4a0c1655}
 .ticket .m{flex:1;padding:20px 18px;text-align:right}
 .ticket .s{width:96px;padding:20px 8px;border-right:2px dashed #d8b46a88;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
-.ticket:before,.ticket:after{content:'';position:absolute;right:88px;width:18px;height:18px;border-radius:50%;background:var(--ivory)}
+.ticket:before,.ticket:after{content:'';position:absolute;left:87px;width:18px;height:18px;border-radius:50%;background:var(--ivory)}
 .ticket:before{top:-9px}.ticket:after{bottom:-9px}
 .ticket small{display:block;font:600 .68rem 'Cormorant Garamond';letter-spacing:3px;color:#d8b46a}
 .ticket .t{font:700 1.5rem 'Aref Ruqaa';color:#fff1d0}
