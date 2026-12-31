@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .stage .halo{position:absolute;left:48.6%;bottom:36%;width:46%;aspect-ratio:1;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(circle,#ffe7a6aa,#ffcf6a33 40%,transparent 68%);mix-blend-mode:screen;pointer-events:none}
 /* ===== gate ===== */
 #gate{position:fixed;inset:0;z-index:60;background:#140406}
-#gate .closed{opacity:1;transition:opacity .5s 1.25s}
+#gate .closed{height:25%;opacity:1;transition:opacity .5s 1.25s}
 #gate .open{opacity:0;transition:opacity .6s 1.15s}
 #gate.open .closed{opacity:0}#gate.open .open{opacity:1}
 #gate .dancers{transform:translateX(-50%) scale(0);opacity:0;transition:transform 1.4s 1.7s cubic-bezier(.3,1.5,.5,1),opacity .6s 1.7s}
@@ -53,10 +53,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .gnames p{color:var(--gold2);font-size:1rem;text-shadow:0 2px 8px #000}
 #gate.open .gnames{opacity:1;transform:none}
 /* key */
-#openBtn{position:absolute;z-index:5;left:50%;bottom:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;color:var(--gold2);font:700 1.05rem Tajawal;text-shadow:0 2px 6px #000;transition:opacity .6s 1s}
-#openBtn .key{width:min(96px,22vw);height:auto;filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 16px #f0cd7e66);animation:nudge 2.2s ease-in-out infinite;transform-origin:50% 72%}
+#openBtn{position:absolute;z-index:5;left:50%;bottom:3.5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;color:var(--gold2);font:700 1.05rem Tajawal;text-shadow:0 2px 6px #000;transition:opacity .6s 1s}
+#openBtn .key{width:min(64px,15vw);height:auto;filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 16px #f0cd7e66);animation:nudge 2.2s ease-in-out infinite;transform-origin:50% 72%}
 @keyframes nudge{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-24deg)}90%{transform:rotate(8deg)}}
-#openBtn .ring{position:absolute;top:-14px;width:120px;height:120px;border-radius:50%;border:1.5px solid #f0cd7e88;animation:ping 2.2s ease-out infinite;pointer-events:none}
+#openBtn .ring{position:absolute;top:-16px;width:96px;height:96px;border-radius:50%;border:1.5px solid #f0cd7e88;animation:ping 2.2s ease-out infinite;pointer-events:none}
 @keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.4);opacity:0}}
 #gate.open #openBtn{opacity:0;pointer-events:none}
 #gate.open #openBtn .key{animation:turn 1.2s ease-in-out forwards}
